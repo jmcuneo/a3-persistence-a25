@@ -1,0 +1,24 @@
+{
+  "name": "a3-aaronwaller-a25",
+  "version": "1.0.0",
+  "description": "",
+  "author": "Aaron Waller",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "connect-mongo": "^5.1.0",
+    "crypto": "^1.0.1",
+    "debug": "~2.6.9",
+    "express": "^4.21.2",
+    "express-session": "^1.18.2",
+    "http-errors": "~1.6.3",
+    "mongodb": "^6.19.0",
+    "morgan": "^1.10.1",
+    "passport": "^0.7.0",
+    "passport-local": "^1.0.0",
+    "path": "^0.12.7",
+    "pug": "^3.0.3"
+  }
+}
