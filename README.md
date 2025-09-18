@@ -1,136 +1,111 @@
-Assignment 3 - Persistence: Two-tier Web Application with Database, Express server, and CSS template
-===
+## Assignment 3 - To-Do Application
 
-Check out the [CS 4241 Guides](https://github.com/jmcuneo/cs4241-guides) for help with the technologies discussed in this assignment.
-
-This assignnment continues where we left off, extending it to use the most popular Node.js server framework (express), 
-a database (mongodb), and a CSS application framework / template of your choice (Boostrap, Material Design, Semantic UI, Pure etc.)
-
-Baseline Requirements
----
-
-Your application is required to implement the following functionalities:
-
-- (15 points) a `Server`, created using Express (no alternatives will be accepted for this assignment)
-- (10 points) a `Results` functionality which shows all data associated with a logged in user (except passwords)
-- (15 points) a `Form/Entry` functionality which allows users to add, modify, and delete data items (must be all three!) associated with their user name / account.
-- Persistent data storage in between server sessions using [mongodb](https://www.mongodb.com/cloud/atlas) (you *must* use mongodb for this assignment). You can use either the [official mongodb node.js library](https://www.npmjs.com/package/mongodb) or use the [Mongoose library](https://www.npmjs.com/package/mongoose), which enables you to define formal schemas for your database. Please be aware that the course staff cannot provide in-depth support for use of Mongoose.  (15 pts.)
-- (10 points) Use of a [CSS framework or template](https://github.com/troxler/awesome-css-frameworks). This should do the bulk of your styling/CSS for you and be appropriate to your application. For example, don't use [NES.css](https://nostalgic-css.github.io/NES.css/) (which is awesome!) unless you're creating a game or some type of retro 80s site.
-
-Your application is required to demonstrate the use of the following concepts:  
-
-HTML:  
-- (5 points) HTML input tags and form fields of various flavors (`<textarea>`, `<input>`, checkboxes, radio buttons, etc.)
-- HTML that can display all data *for a particular authenticated user*. Note that this is different from the last assignnment, which required the display of all data in memory on the server.
-
-Note that it might make sense to have two pages for this assignment, one that handles login / authentication and one that contains the rest of your application. For example, when visiting the home page for the assignment, users could be presented with a login form. After submitting the login form, if the login is successful, they are taken to the main application. If they fail, they are sent back to the login to try again. For this assignment, it is acceptable to simply create new user accounts upon login if none exist; however, you must alert your users to this fact.  
-
-CSS:  
-- CSS styling should primarily be provided by your chosen template/framework. Oftentimes a great deal of care has been put into designing CSS templates; don't override their stylesheets unless you are extremely confident in your graphic design capabilities. The idea is to use CSS templates that give you a professional-looking design aesthetic without requiring you to be a graphic designer yourself.
-
-JavaScript:  
-- At minimum, a small amount of front-end JavaScript to get / fetch data from the server. See the [previous assignment](https://github.com/jmcuneo/a2-shortstack-a25) for reference.
-
-Node.js:  
-- A server using Express and a persistent database (mongodb).
-
-General:  
-- (10 points) Your site should achieve at least 90% on the `Performance`, `Best Practices`, `Accessibility`, and `SEO` tests using Google [Lighthouse](https://developers.google.com/web/tools/lighthouse) (don't worry about the PWA test, and don't worry about scores for mobile devices). Test early and often so that fixing problems doesn't lead to suffering at the end of the assignment. 
-
-Deliverables
----
-
-Do the following to complete this assignment:
-
-1. Implement your project with the above requirements. I'd begin by converting your A2 assignment. First, change the server to use express. Then, modify the server to use mongodb instead of storing data locally. Last but not least, implement user accounts and login. User accounts and login is often the hardest part of this assignment, so budget your time accordingly.
-2. If you developed your project locally, deploy your project to Render (unless completing the alternative server technical acheivement described below), and fill in the appropriate fields in your package.json file.
-3. Test your project to make sure that when someone goes to your main page on Render (or an alternative server), it displays correctly.
-4. Ensure that your project has the proper naming scheme `a3-FirstnameLastname` so we can find it.
-5. Fork this repository and modify the README to the specifications below.
-6. Create and submit a Pull Request to the original repo. Name the pull request using the following template: `a3-FirstnameLastname`.
-
-Acheivements
----
-
-Below are suggested technical and design achievements. You can use these to help boost your grade up to an A and customize the assignment to your personal interests, for a maximum twenty additional points and a maximum grade of a 100%. These are recommended acheivements, but feel free to create/implement your own... just make sure you thoroughly describe what you did in your README, why it was challenging, and how many points you think the achievement should be worth. ALL ACHIEVEMENTS MUST BE DESCRIBED IN YOUR README IN ORDER TO GET CREDIT FOR THEM.
-
-*Technical*
-- (10 points) Implement OAuth authentication, perhaps with a library like [passport.js](http://www.passportjs.org/). *You must either use Github authenticaion or provide a username/password to access a dummy account*. Course staff cannot be expected, for example, to have a personal Facebook, Google, or Twitter account to use when grading this assignment. Please contact the course staff if you have any questions about this. THIS IS THE HARDEST ACHEIVEMENT OFFERED IN WEBWARE. You have been warned!  
-- (5 points) Instead of Render, host your site on a different service. Find a service that is reputable and has a free tier. Post your findings on Slack in the #assignment3 channel. DO NOT feel compelled to purchase a paid tier from any service, although if you already have one, you are welcome to use it. Make sure to describe this a bit in your README. What was better about using the service you chose as compared to Render? What (if anything) was worse? 
-- (5 points) Get 100% (not 98%, not 99%, but 100%) in all four lighthouse tests required for this assignment.  
-
-*Design/UX*
-- (10 points) Make your site accessible using the [resources and hints available from the W3C](https://www.w3.org/WAI/). Implement/follow twelve tips from their [tips for writing](https://www.w3.org/WAI/tips/writing/), [tips for designing](https://www.w3.org/WAI/tips/designing/), and [tips for development](https://www.w3.org/WAI/tips/developing/). *Note that all twelve must require active work on your part*. For example, even though your page will most likely not have a captcha, you don't get this as one of your twelve tips to follow because you're effectively 
-getting it "for free" without having to actively change anything about your site. Contact the course staff if you have any questions about what qualifies and doesn't qualify in this regard.
-List each tip that you followed and describe what you did to follow it in your site.
-- (5 points) Describe how your site uses the CRAP principles in the Non-Designer's Design Book readings. Which element received the most emphasis (contrast) on each page? How did you use proximity to organize the visual information on your page? What design elements (colors, fonts, layouts, etc.) did you use repeatedly throughout your site? How did you use alignment to organize information and/or increase contrast for particular elements. Write a paragraph of at least 125 words *for each of four principles* (four paragraphs, 500 words in total). 
+Link: https://a3-alexli.onrender.com/
 
 
-FAQ
----
-**Q: Am I required modify my A2 submission for this assignment?**
+Goal of app: The goal of this project is a task manager, in which a user can set a task description, Priority of the task (High, Medium, Low), and set a creation date(Defaulted to the day of access). It means to help organize your life.
 
-No. If you want to start fresh for A3, you are welcome to do so. The option to start with A2 is simply there as a convenience for you.
+Hardest part of project was trying to deploy. Stressful. Figured out need to specificy for all ip addresses can access the database, that fixed it, since we are deploying on an external serrvice.,
 
-**Q: Which CSS framework should I use? How do I use it?**
+Express Middleware Packages:
+express.json(): Parses incoming JSON request bodies.
+express.static(): Serves static files from the public directory.
+cookie-parser: Parses and signs cookies attached to the client request.
+dotenv: Loads environment variables from a .env file into process.env.
 
-This is for you to figure out. While we do require Express and MongoDB for this assignment, we do not require a specific CSS framework, so we are not going to be discussing a specific one. You will be responsible for choosing a CSS framework and learning how to use it.
+Custom Middleware/Functions:
+requireAuth: Checks for a valid session cookie and ensures the user is authenticated before allowing access to protected routes.
+hashPassword: Hashes user passwords using SHA-256 for secure storage.
+generateSessionToken: Generates a random session token for user authentication.
+calculateDeadline: Calculates a task's deadline based on its creation date and priority.
 
-**Q: How do I keep my .env file out of my git repo?**
+The auth strategy I used is a custom username and password authentication strategy. Its easier than githib oath. Users log in or register with a username and password, which are hashed and stored in the MongoDB database. Sessions are managed using signed cookies and an in-memory session store. No third-party OAuth or external authentication provider is used.
 
-Create a .gitignore file on your local machine and list your .env file in it. Note that while your .env file should NOT appear in your repo, you will still want to [add it to your Render project](https://render.com/docs/configure-environment-variables) so that your website runs successfully.
+For CSS, I used Bootstrap, The current implementation is using Bootstrap only for the login/register button on the login form. This is done by adding the Bootstrap class btn btn-success to the button in the showLoginForm function in the /public/main.js file. This applies Bootstrap's green button styling (btn-success) and general button styles (btn). However, no other elements or layout are using Bootstrap classes or components. This is because I already had all this custom styling done and its a shame to remove. 
 
-**Q: I'm confused about how user accounts work for this assignment.**
-
-For the base requirements (discounting the achievements), it should follow this logic:
-
-1. If the user logs in and the account does not exist, create the account and inform the user the account has been created.
-2. If the user logs in and the account exists but the password is incorrect, inform the user.
-3. If the user logs in, the account exists, and the password is correct, then take the user to the page that shows the data specific to the user.
-
-Note that implementing some of the technical achievements may override this requirement, which is fine.
-
-**Q: I'm getting a syntax error when trying to connect to MongoDB using the code in the tutorial.**
-
-Your version of Node may be outdated. Check out [this link](https://stackoverflow.com/questions/77749884/session-options-session-syntaxerror-unexpected-token-mongoose-give-a) for more information.
-
-**Q: Do I have to handle multiple user accounts?**
-
-No. You only need one dummy account UNLESS you are doing the GitHub login technical achievement. Make sure you mention in your README how the user should log in!
-
-**Q: If we use OAuth for logging in, do we still need the same pattern of behavior from the website when logging in (as described above)?**
-
-Yes, insofar as the logged in user should still be taken to a page with the user's data, the login should fail for the incorrect password, and a new account should be created if the username is unrecognized.
-
-Note that if you are doing OAuth, this last part might be difficult (especially if you are doing GitHub authentication). If that's the case, then the user should be taken to a page where they can create an account for your site.
-
-**Q: Does "HTML input tags and form fields of various flavors" mean that we need to use multiple different kinds of inputs, or does it mean that we just need to use some form of input?**
-
-You should have at least two different input types for this assignment. The purpose is to show your understanding beyond the simple `input` type you saw in A2.
-
-**Q: Am I allowed to use other libraries/frameworks/etc. in this assignment?**
-
-Yes, so long as those are IN ADDITION TO Express, MongoDB, and a CSS framework of your choice. Describe in your README any additional libraries or frameworks you used for this assignment. Also remember that the staff might not be familiar with these, so we may be unable to help you if you run into technical problems.
-
-
-Sample Readme (delete the above when you're ready to submit, and modify the below so with your links and descriptions)
----
-
-## Your Web Application Title
-
-Your Render (or alternative server) link e.g. http://a3-joshua-cuneo.render.me
-
-Include a very brief summary of your project here. Images are encouraged, along with concise, high-level text. Be sure to include:
-
-- the goal of the application
-- challenges you faced in realizing the application
-- what authentication strategy you chose to use and why (choosing one because it seemed the easiest to implement is perfectly acceptable)
-- what CSS framework you used and why
-  - include any modifications to the CSS framework you made via custom CSS you authored
-- a list of Express middleware packages you used and a short (one sentence) summary of what each one does. If you use a custom function, please add a little more detail about what it does.
+Input tags and form fields used: 
+input type="text"
+input type="password"
+input type="date"
+select
+button (type="submit" and type="button")
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 ## Technical Achievements
-- **Tech Achievement 1**: I used OAuth authentication via the GitHub strategy
+- **Tech Achievement 1**: 
+Instead of Render, host your site on a different service. ( 5 pts)
+- For this technical achievment I chose Vercel to host my website. However, as you can see in the top of the README, I still have render as my primary website submission, why? Well that is because I ran into some issues with Vercel that I will now explain. Take this website I host: https://a3-alex-li-2f8g.vercel.app/. It may seem all good, as its deployed, connected to MongoDB, but it skips the 'login' page whereas on Render it does start on the login page. I tried to make it start at login page but to no avail. I also found that Vercel forces you to have endpoints as severless. In addition to this it also demandins a /api prefix before every endpoint, which is weird.
+
+A positive about Vercel, is that personally, I found it easier work with given that I have used Vercel many times before, and I have vercel application on github, so deploying is very easy, until it doesnt work like in this situation. Overall, I will prefer Vercel, if it works, so if I were to give a recommendation, I will say try Vercel first, then if its not working, use Render. 
+
+- **Technical Achievement 2** (5 pts)
+I got 100% on all 4 lighthouse tests!!!!!! Check the repo for the .pdf results 
+
 
 ### Design/Evaluation Achievements
-- **Design Achievement 1**: I followed the following tips from the W3C Web Accessibility Initiative...
+- **Design Achievement 1**: ( 5 pts)
+
+CRAP Principles: 
+
+**- Which element received the most emphasis (contrast) on each page?** 
+On every page of my site, the element that received the most emphasis is the bold purple border framing the main components like the login form, “Add New Task,” “Recent Tasks,” and the “All Tasks” list. I chose this purple because it stands out sharply against the clean white background, creating a vivid break that immediately draws the user’s eyes to what matters most. I didn’t want a flat or lifeless interface, so I used a thick, bright outline rather than subtle gray dividers. Some people might think the purple is a little intense or even distracting, but I feel that the stark contrast helps users—including myself—focus on actionable elements like buttons and forms. It gives the pages personality while also guiding attention in a deliberate way.
+
+
+**- How did you use proximity to organize the visual information on your page?** 
+To use proximity, the strategy I used is to grouping related items together, and those items that are not related, apart from each other. A clear instance where you can see this design principle in use is the home page, the page you see when login. On the left side we have "Add New Task" in which we have elements like 'task description', 'priority level', 'creation date' and the 'Add task' button all in this "Block of elements". Whereas on the righthand side, we can see the recent tasks, and a clear seperator from the New tasks, and the posted, or already made tasks. We can also see this in the 'All tasks' page, so overall this seperation allows a user to have a more simple, a clear vision on what the website is intended to do.  
+
+**- What design elements (colors, fonts, layouts, etc.) did you use repeatedly throughout your site?** 
+I intentionally used repetition across the entire site to create a consistent, professional look. I stuck with a single primary font for all headers and body text to keep everything visually unified. The purple accent color I selected appears throughout—on borders, buttons, and highlighted text—so the interface has a cohesive identity. Each page follows the same basic layout: a header bar with three navigation links at the top, two balanced blocks of content (the left for creating or adding tasks, the right for viewing lists or summaries), and a simple footer. Even small details like button shapes, rounded corners, and hover effects repeat everywhere. By reusing these elements, I made sure users don’t have to re-learn the layout on each page, which reduces confusion and makes the site feel polished.
+
+**- How did you use alignment to organize information and/or increase contrast for particular elements.** 
+Alignment was one of my priorities to make the site organized and easy to scan. I aligned all major blocks—navigation links, task creation forms, and task lists—to consistent vertical and horizontal guides. In the “Add New Task” form, for example, all input fields are neatly left-aligned with each other, which makes the form quicker to scan and fill out. On the “Recent Tasks” and “All Tasks” lists, task names, dates, and priority labels line up in clean columns, avoiding a cluttered look. I also used alignment to enhance contrast: section headers are centered and bolded to stand apart from regular text, while buttons align directly with their associated fields so the user’s eye naturally follows the flow of information. This attention to alignment makes the site feel intentional, professional, and user-friendly. 
+
+
+- **Design Achievment 2** (10 pts)
+I followed 12 of the W3C accessibility tips to make my site more accessible and inclusive Here’s what was changed for each:
+
+1. **Use clear, simple language:**
+   All instructions, labels, and button texts were reviewed and rewritten for clarity and simplicity (ex: "Add Task", "Task Description").
+
+2. **Provide descriptive page titles:**
+   The `<title>` tag in `index.html` and `results.html` was set to describe the page purpose ("Task Manager", "All Tasks - Task Manager").
+
+3. **Label all form fields:**
+   Every input/select in forms has a `<label>` with a matching `for` attribute, and each input also received an `aria-label` for screen readers.
+
+4. **Use sufficient color contrast:**
+   CSS colors for text and backgrounds were checked and adjusted to meet WCAG contrast guidelines (e.g., purple/white, dark text on light backgrounds).
+
+5. **Keyboard navigation:**
+   All interactive elements (links, buttons, form fields) are reachable by keyboard. Added `tabindex="0"` to headings and navigation links for logical tab order.
+
+6. **Semantic HTML structure:**
+   Used semantic tags: `<header>`, `<nav>`, `<main>`, `<section>`, `<form>`, `<table>`, `<th scope="col">` for better accessibility and screen reader support.
+
+7. **Responsive design:**
+   CSS media queries ensure the site adapts to mobile and desktop, with readable font sizes and touch-friendly buttons.
+
+8. **Accessible error messages:**
+   Login errors and form validation messages are displayed in text, with clear instructions for correction (e.g., "Login failed", "No tasks yet. Add your first task!").
+
+9. **ARIA attributes for dynamic content:**
+   Added `aria-live="polite"` to the user display and task list containers so screen readers announce updates when tasks or user info change.
+
+10. **Consistent navigation:**
+	Navigation links are always in the same order and location on every page. Added `aria-label` to navigation links and buttons for clarity.
+
+11. **Visible focus indicators:**
+	CSS was updated to add a clear `outline: 2px solid #764ba2;` for focused links, buttons, and form fields, so keyboard users can see their position.
+
+12. **Avoid using color alone for meaning:**
+	Priority levels are shown with both color and text labels (e.g., "High", "Medium", "Low"), so users who can't see color still get the information.
+
+**Summary of changes**
+- Added `aria-label` to navigation links, buttons, and form fields for screen reader clarity.
+- Added `aria-live="polite"` to containers that update dynamically (user display, task list).
+- Added `tabindex="0"` to headings and navigation links for improved keyboard navigation.
+- Updated CSS to provide visible focus outlines for all interactive elements.
+- Used semantic HTML tags and `scope="col"` for table headers.
+- Checked and improved color contrast for all text and backgrounds.
+- Ensured all form fields have labels and are accessible.
+- Verified keyboard navigation and logical tab order.
