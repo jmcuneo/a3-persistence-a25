@@ -7,7 +7,10 @@ const passport = require("passport")
 const GitHubStrategy = require("passport-github2").Strategy
 const app = express()
 const PORT = process.env.PORT || 3000
-const client = new MongoClient(process.env.MONGODB_URI)
+const client = new MongoClient(process.env.MONGODB_URI, {
+  useNewUrlParser: true,
+  useUnifiedTopology: true,
+});
 let db, Goals, Users
 async function initMongo() {
   try {
