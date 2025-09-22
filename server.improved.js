@@ -295,7 +295,15 @@ app.post("/delete", requireAuth, async (req, res) => {
 app.use((_req, res) => {
   res.status(404).send("404 Error: File Not Found")
 })
-app.listen(PORT, async () => {
-  await initMongo()
-  console.log(`http://localhost:${PORT}`)
-})
+async function start() {
+  try {
+    await initMongo();
+    app.listen(PORT, "0.0.0.0", () => {
+      console.log(`Express server on 0.0.0.0:${PORT}`);
+    });
+  } catch (err) {
+    console.error("Oh no!! failed to initialize Mongo!!!!", err);
+    process.exit(1);
+  }
+}
+start();
