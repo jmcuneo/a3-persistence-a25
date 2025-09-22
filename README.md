@@ -1,136 +1,195 @@
-Assignment 3 - Persistence: Two-tier Web Application with Database, Express server, and CSS template
-===
+# Boston Red Sox Player Statistics Tracker
 
-Check out the [CS 4241 Guides](https://github.com/jmcuneo/cs4241-guides) for help with the technologies discussed in this assignment.
+**Live Application:** https://a3-ethanknorring.onrender.com/
 
-This assignnment continues where we left off, extending it to use the most popular Node.js server framework (express), 
-a database (mongodb), and a CSS application framework / template of your choice (Boostrap, Material Design, Semantic UI, Pure etc.)
+## Project Overview
 
-Baseline Requirements
----
+The Boston Red Sox Player Statistics Tracker is a web application that allows users to manage and track baseball player performance metrics. Users can create accounts, log in, and maintain their own personal database of player statistics including batting average (AVG), on-base percentage (OBP), slugging percentage (SLG), and the automatically calculated OPS (On-base Plus Slugging).
 
-Your application is required to implement the following functionalities:
+### Key Features
 
-- (15 points) a `Server`, created using Express (no alternatives will be accepted for this assignment)
-- (10 points) a `Results` functionality which shows all data associated with a logged in user (except passwords)
-- (15 points) a `Form/Entry` functionality which allows users to add, modify, and delete data items (must be all three!) associated with their user name / account.
-- Persistent data storage in between server sessions using [mongodb](https://www.mongodb.com/cloud/atlas) (you *must* use mongodb for this assignment). You can use either the [official mongodb node.js library](https://www.npmjs.com/package/mongodb) or use the [Mongoose library](https://www.npmjs.com/package/mongoose), which enables you to define formal schemas for your database. Please be aware that the course staff cannot provide in-depth support for use of Mongoose.  (15 pts.)
-- (10 points) Use of a [CSS framework or template](https://github.com/troxler/awesome-css-frameworks). This should do the bulk of your styling/CSS for you and be appropriate to your application. For example, don't use [NES.css](https://nostalgic-css.github.io/NES.css/) (which is awesome!) unless you're creating a game or some type of retro 80s site.
+- **User Authentication**: Simple username/password authentication with automatic account creation
+- **Personal Data Management**: Each user maintains their own separate collection of player statistics
+- **Full CRUD Operations**: Add, view, edit, and delete player records
+- **Responsive Design**: Mobile-friendly interface using Bootstrap 5
+- **Real-time Calculations**: Automatic OPS calculation based on OBP and SLG values
+- **Data Persistence**: All data stored in MongoDB with user session management
 
-Your application is required to demonstrate the use of the following concepts:  
+## Application Goals
 
-HTML:  
-- (5 points) HTML input tags and form fields of various flavors (`<textarea>`, `<input>`, checkboxes, radio buttons, etc.)
-- HTML that can display all data *for a particular authenticated user*. Note that this is different from the last assignnment, which required the display of all data in memory on the server.
+The primary goal of this application is to provide baseball enthusiasts, coaches, or statisticians with a simple, intuitive tool to track and manage player performance data. The application demonstrates modern web development practices including:
 
-Note that it might make sense to have two pages for this assignment, one that handles login / authentication and one that contains the rest of your application. For example, when visiting the home page for the assignment, users could be presented with a login form. After submitting the login form, if the login is successful, they are taken to the main application. If they fail, they are sent back to the login to try again. For this assignment, it is acceptable to simply create new user accounts upon login if none exist; however, you must alert your users to this fact.  
+- Two-tier architecture with Express.js backend and responsive frontend
+- Persistent data storage with MongoDB
+- User authentication and session management
+- Modern CSS framework implementation
+- RESTful API design
 
-CSS:  
-- CSS styling should primarily be provided by your chosen template/framework. Oftentimes a great deal of care has been put into designing CSS templates; don't override their stylesheets unless you are extremely confident in your graphic design capabilities. The idea is to use CSS templates that give you a professional-looking design aesthetic without requiring you to be a graphic designer yourself.
+## Challenges Faced
 
-JavaScript:  
-- At minimum, a small amount of front-end JavaScript to get / fetch data from the server. See the [previous assignment](https://github.com/jmcuneo/a2-shortstack-a25) for reference.
+### 1. Database Schema Design
+Designing the MongoDB collections to properly separate user data while maintaining efficient queries was initially challenging. I resolved this by implementing a user-based data segregation model where each player record includes a `userId` field.
 
-Node.js:  
-- A server using Express and a persistent database (mongodb).
+### 2. Session Management
+Implementing secure session handling with MongoDB session storage required careful configuration of the express-session middleware with connect-mongo to ensure sessions persist across server restarts.
 
-General:  
-- (10 points) Your site should achieve at least 90% on the `Performance`, `Best Practices`, `Accessibility`, and `SEO` tests using Google [Lighthouse](https://developers.google.com/web/tools/lighthouse) (don't worry about the PWA test, and don't worry about scores for mobile devices). Test early and often so that fixing problems doesn't lead to suffering at the end of the assignment. 
+### 3. Form Validation and User Experience
+Creating a seamless experience for both adding new players and editing existing ones in the same form required careful state management in the frontend JavaScript.
 
-Deliverables
----
+### 4. Responsive Design
+Ensuring the application works well on both desktop and mobile devices while maintaining the professional appearance required extensive CSS customization on top of Bootstrap.
 
-Do the following to complete this assignment:
+## Authentication Strategy
 
-1. Implement your project with the above requirements. I'd begin by converting your A2 assignment. First, change the server to use express. Then, modify the server to use mongodb instead of storing data locally. Last but not least, implement user accounts and login. User accounts and login is often the hardest part of this assignment, so budget your time accordingly.
-2. If you developed your project locally, deploy your project to Render (unless completing the alternative server technical acheivement described below), and fill in the appropriate fields in your package.json file.
-3. Test your project to make sure that when someone goes to your main page on Render (or an alternative server), it displays correctly.
-4. Ensure that your project has the proper naming scheme `a3-FirstnameLastname` so we can find it.
-5. Fork this repository and modify the README to the specifications below.
-6. Create and submit a Pull Request to the original repo. Name the pull request using the following template: `a3-FirstnameLastname`.
+I chose to implement a simple **username/password authentication system** for the following reasons:
 
-Acheivements
----
+1. **Simplicity**: Easy for users to understand and for graders to test
+2. **No External Dependencies**: Doesn't require OAuth provider accounts or API keys
+3. **Educational Value**: Demonstrates basic session management and user data segregation
+4. **Quick Testing**: Automatic account creation makes it easy to test different user scenarios
 
-Below are suggested technical and design achievements. You can use these to help boost your grade up to an A and customize the assignment to your personal interests, for a maximum twenty additional points and a maximum grade of a 100%. These are recommended acheivements, but feel free to create/implement your own... just make sure you thoroughly describe what you did in your README, why it was challenging, and how many points you think the achievement should be worth. ALL ACHIEVEMENTS MUST BE DESCRIBED IN YOUR README IN ORDER TO GET CREDIT FOR THEM.
+**Note**: In a production environment, passwords would be hashed using bcrypt or similar, but for this educational project, plain text storage is acceptable.
 
-*Technical*
-- (10 points) Implement OAuth authentication, perhaps with a library like [passport.js](http://www.passportjs.org/). *You must either use Github authenticaion or provide a username/password to access a dummy account*. Course staff cannot be expected, for example, to have a personal Facebook, Google, or Twitter account to use when grading this assignment. Please contact the course staff if you have any questions about this. THIS IS THE HARDEST ACHEIVEMENT OFFERED IN WEBWARE. You have been warned!  
-- (5 points) Instead of Render, host your site on a different service. Find a service that is reputable and has a free tier. Post your findings on Slack in the #assignment3 channel. DO NOT feel compelled to purchase a paid tier from any service, although if you already have one, you are welcome to use it. Make sure to describe this a bit in your README. What was better about using the service you chose as compared to Render? What (if anything) was worse? 
-- (5 points) Get 100% (not 98%, not 99%, but 100%) in all four lighthouse tests required for this assignment.  
+### Login Instructions
+- Visit the application URL
+- Enter any username and password
+- If the username doesn't exist, a new account will be automatically created
+- If the username exists, you must enter the correct password
 
-*Design/UX*
-- (10 points) Make your site accessible using the [resources and hints available from the W3C](https://www.w3.org/WAI/). Implement/follow twelve tips from their [tips for writing](https://www.w3.org/WAI/tips/writing/), [tips for designing](https://www.w3.org/WAI/tips/designing/), and [tips for development](https://www.w3.org/WAI/tips/developing/). *Note that all twelve must require active work on your part*. For example, even though your page will most likely not have a captcha, you don't get this as one of your twelve tips to follow because you're effectively 
-getting it "for free" without having to actively change anything about your site. Contact the course staff if you have any questions about what qualifies and doesn't qualify in this regard.
-List each tip that you followed and describe what you did to follow it in your site.
-- (5 points) Describe how your site uses the CRAP principles in the Non-Designer's Design Book readings. Which element received the most emphasis (contrast) on each page? How did you use proximity to organize the visual information on your page? What design elements (colors, fonts, layouts, etc.) did you use repeatedly throughout your site? How did you use alignment to organize information and/or increase contrast for particular elements. Write a paragraph of at least 125 words *for each of four principles* (four paragraphs, 500 words in total). 
+**Demo Account**: You can use username: `demo` and password: `password` for testing.
 
+## CSS Framework Choice
 
-FAQ
----
-**Q: Am I required modify my A2 submission for this assignment?**
+I selected **Bootstrap 5** as the CSS framework for this project because:
 
-No. If you want to start fresh for A3, you are welcome to do so. The option to start with A2 is simply there as a convenience for you.
+1. **Comprehensive Component Library**: Bootstrap provides a complete set of UI components including forms, tables, buttons, and navigation elements that match perfectly with the application's needs
+2. **Responsive Grid System**: The 12-column grid system makes it easy to create layouts that work on all device sizes
+3. **Modern Design**: Bootstrap 5's design language is clean, professional, and contemporary
+4. **Extensive Documentation**: Well-documented with examples, making it easy to implement and customize
+5. **No jQuery Dependency**: Bootstrap 5 is built with vanilla JavaScript, reducing dependencies
 
-**Q: Which CSS framework should I use? How do I use it?**
+### CSS Customizations Made
 
-This is for you to figure out. While we do require Express and MongoDB for this assignment, we do not require a specific CSS framework, so we are not going to be discussing a specific one. You will be responsible for choosing a CSS framework and learning how to use it.
+While Bootstrap handles most of the styling, I made several custom modifications:
 
-**Q: How do I keep my .env file out of my git repo?**
+- **Color Scheme**: Implemented Boston Red Sox team colors (#0C2340 navy blue and #BD3039 red) throughout the application
+- **Custom Gradients**: Added gradient backgrounds for headers and navigation to create visual depth
+- **Enhanced Cards**: Added hover effects and improved shadows for better visual feedback
+- **Custom Badges**: Created specialized styling for position and statistics badges
+- **Typography**: Integrated Google Fonts (Montserrat and Open Sans) for improved readability
+- **Animation Effects**: Added subtle hover animations and transitions for better user interaction
 
-Create a .gitignore file on your local machine and list your .env file in it. Note that while your .env file should NOT appear in your repo, you will still want to [add it to your Render project](https://render.com/docs/configure-environment-variables) so that your website runs successfully.
+## Express Middleware Used
 
-**Q: I'm confused about how user accounts work for this assignment.**
-
-For the base requirements (discounting the achievements), it should follow this logic:
-
-1. If the user logs in and the account does not exist, create the account and inform the user the account has been created.
-2. If the user logs in and the account exists but the password is incorrect, inform the user.
-3. If the user logs in, the account exists, and the password is correct, then take the user to the page that shows the data specific to the user.
-
-Note that implementing some of the technical achievements may override this requirement, which is fine.
-
-**Q: I'm getting a syntax error when trying to connect to MongoDB using the code in the tutorial.**
-
-Your version of Node may be outdated. Check out [this link](https://stackoverflow.com/questions/77749884/session-options-session-syntaxerror-unexpected-token-mongoose-give-a) for more information.
-
-**Q: Do I have to handle multiple user accounts?**
-
-No. You only need one dummy account UNLESS you are doing the GitHub login technical achievement. Make sure you mention in your README how the user should log in!
-
-**Q: If we use OAuth for logging in, do we still need the same pattern of behavior from the website when logging in (as described above)?**
-
-Yes, insofar as the logged in user should still be taken to a page with the user's data, the login should fail for the incorrect password, and a new account should be created if the username is unrecognized.
-
-Note that if you are doing OAuth, this last part might be difficult (especially if you are doing GitHub authentication). If that's the case, then the user should be taken to a page where they can create an account for your site.
-
-**Q: Does "HTML input tags and form fields of various flavors" mean that we need to use multiple different kinds of inputs, or does it mean that we just need to use some form of input?**
-
-You should have at least two different input types for this assignment. The purpose is to show your understanding beyond the simple `input` type you saw in A2.
-
-**Q: Am I allowed to use other libraries/frameworks/etc. in this assignment?**
-
-Yes, so long as those are IN ADDITION TO Express, MongoDB, and a CSS framework of your choice. Describe in your README any additional libraries or frameworks you used for this assignment. Also remember that the staff might not be familiar with these, so we may be unable to help you if you run into technical problems.
-
-
-Sample Readme (delete the above when you're ready to submit, and modify the below so with your links and descriptions)
----
-
-## Your Web Application Title
-
-Your Render (or alternative server) link e.g. http://a3-joshua-cuneo.render.me
-
-Include a very brief summary of your project here. Images are encouraged, along with concise, high-level text. Be sure to include:
-
-- the goal of the application
-- challenges you faced in realizing the application
-- what authentication strategy you chose to use and why (choosing one because it seemed the easiest to implement is perfectly acceptable)
-- what CSS framework you used and why
-  - include any modifications to the CSS framework you made via custom CSS you authored
-- a list of Express middleware packages you used and a short (one sentence) summary of what each one does. If you use a custom function, please add a little more detail about what it does.
+1. **express.json()** - Parses incoming JSON payloads from client requests
+2. **express.urlencoded({ extended: true })** - Parses URL-encoded form data
+3. **express.static('public')** - Serves static files (HTML, CSS, JS) from the public directory
+4. **express-session** - Manages user sessions with MongoDB session storage via connect-mongo
+5. **Custom requireAuth middleware** - Protects routes by checking for valid user sessions and redirecting unauthorized users to login
 
 ## Technical Achievements
-- **Tech Achievement 1**: I used OAuth authentication via the GitHub strategy
 
-### Design/Evaluation Achievements
-- **Design Achievement 1**: I followed the following tips from the W3C Web Accessibility Initiative...
+### **W3C Accessibility Implementation**
+
+I implemented 12 active accessibility improvements following W3C guidelines:
+
+1. **Skip Navigation Links** - Added "Skip to main content" links on both pages that appear on focus, allowing keyboard users to bypass navigation elements.
+
+2. **Semantic HTML Structure** - Used proper semantic elements (`<main>`, `<nav>`, `<header>`, `<section>`, `<fieldset>`, `<legend>`) to provide document structure for screen readers.
+
+3. **ARIA Landmarks and Labels** - Added `role` attributes, `aria-label`, `aria-labelledby`, and `aria-describedby` to provide context for interactive elements and form relationships.
+
+4. **Form Field Descriptions** - Added `aria-describedby` linking form inputs to help text, and used `<legend>` elements to group related form fields with context.
+
+5. **Required Field Indicators** - Added visual asterisks (*) with `aria-label="required"` for screen readers, plus validation feedback with `role="alert"`.
+
+6. **Live Region Announcements** - Implemented `aria-live="polite"` regions for dynamic content updates and screen reader announcements when players are added/deleted.
+
+7. **Enhanced Focus Indicators** - Added custom focus styles with high contrast outlines (3px solid #005fcc) that exceed WCAG requirements for keyboard navigation visibility.
+
+8. **Button Context and Tooltips** - Added descriptive `aria-label` attributes and `title` attributes for icon-only buttons, providing clear action context.
+
+9. **Table Accessibility** - Used `<caption>`, `<th scope="col">`, proper headers, and descriptive text for data table navigation by screen readers.
+
+10. **Abbreviation Expansions** - Used `<abbr title="">` tags for baseball statistics (AVG, OBP, SLG, OPS) to provide full terminology on hover/focus.
+
+11. **High Contrast Mode Support** - Added CSS `@media (prefers-contrast: high)` queries to enhance borders and contrast for users with visual impairments.
+
+12. **Form Validation with Accessibility** - Implemented client-side validation with `aria-invalid`, error announcements, and focus management to guide users through error correction.
+
+### **CRAP Design Principles Analysis**
+
+#### **Contrast**
+Contrast serves as the primary visual hierarchy tool throughout the application. The most emphasized elements on each page use the strong Red Sox red (#BD3039) against white backgrounds - specifically the primary action buttons (Login, Add Player) and the main navigation header. Secondary contrast is achieved through the navy blue (#0C2340) used for card headers and table headers, creating depth while maintaining readability. Text contrast ratios exceed WCAG AA standards with dark text on light backgrounds and white text on dark backgrounds. The statistics badges use subtle blue backgrounds (#e3f2fd) with dark blue text to draw attention without overwhelming the data presentation. Error states use high-contrast red backgrounds for immediate attention, while success states use green. This contrast hierarchy guides users naturally through the interface, making the most important actions visually prominent.
+
+#### **Repetition**  
+Repetition creates consistency and professional cohesion throughout the application. The color palette is consistently applied - Red Sox red for primary actions, navy blue for headers, and neutral grays for secondary elements appear on every page. Typography uses two Google Fonts consistently: Montserrat for headings and branding elements, and Open Sans for body text and form labels. The card-based layout pattern repeats across both login and dashboard pages, creating familiarity. Icon usage from Bootstrap Icons is consistent - the same icons represent the same concepts (person icons for users, chart icons for statistics, action icons for edit/delete). Border radius values of 8px for buttons and 15px for cards are repeated throughout. Button styling, spacing patterns, and form input appearances maintain consistent visual treatment, creating a unified design language that users can predict and navigate intuitively.
+
+#### **Alignment**
+Alignment creates order and professional appearance through careful positioning of elements. The application uses Bootstrap's grid system to create strong left-aligned columns for the form and table sections, with consistent margins and padding. Form labels are left-aligned with their inputs, creating clear reading paths for users. The navigation bar uses justified alignment with the brand logo left-aligned and user controls right-aligned, following web conventions. Table data uses left alignment for text (names, positions) and consistent alignment for numerical data. Card headers center their titles while maintaining left-aligned content within cards. The login page centers the entire card both horizontally and vertically, creating balance and focus. Button groups use consistent spacing and alignment, particularly visible in the table action buttons and form submission controls, creating predictable interaction patterns.
+
+#### **Proximity**
+Proximity organizes related information into logical groups, reducing cognitive load and improving usability. The login page groups credentials (username and password) together with minimal spacing, clearly separated from action buttons below. The dashboard form groups player information fields together, then separates statistical inputs into their own section with a fieldset and legend. Related statistics (AVG, OBP, SLG) are grouped in a three-column layout, showing their relationship while maintaining individual identity. The table groups player data rows with consistent spacing, while action buttons for each player are grouped closely together. Form labels and their corresponding inputs have tight proximity, with help text positioned directly below inputs. Error messages appear immediately adjacent to their related fields. The navigation area groups user identification and logout functionality together, separated from the main brand elements, creating clear functional zones that users can quickly scan and understand.
+
+## Design/UX Achievements
+- **W3C Accessibility**: Implemented 12 active accessibility improvements following W3C guidelines including skip navigation, ARIA labels, semantic HTML, form accessibility, screen reader support, and high contrast mode compatibility.
+- **CRAP Design Principles**: Comprehensive analysis of how the site implements Contrast, Repetition, Alignment, and Proximity principles from the Non-Designer's Design Book.
+
+### Backend Architecture
+- **Node.js** with **Express.js** framework
+- **MongoDB** with native MongoDB driver for data persistence
+- **Session-based authentication** with MongoDB session storage
+- **RESTful API endpoints** for player data management
+
+### Frontend Architecture
+- **Vanilla JavaScript** for DOM manipulation and API calls
+- **Bootstrap 5** for responsive UI components
+- **Modern ES6+ features** including async/await for API communication
+- **Progressive enhancement** with graceful fallbacks
+
+### Database Collections
+- **users**: Stores user account information (username, password, creation date)
+- **players**: Stores player statistics with user association
+- **sessions**: Managed automatically by connect-mongo for session persistence
+
+## Installation and Setup
+
+1. Clone the repository
+2. Run `npm install` to install dependencies
+3. Create a `.env` file based on `.env.example`
+4. Set up a MongoDB database (local or MongoDB Atlas)
+5. Update the `MONGODB_URI` in your `.env` file
+6. Run `npm start` to start the server
+7. Visit `http://localhost:3000` in your browser
+
+## API Endpoints
+
+- `GET /` - Home page (redirects based on authentication)
+- `GET /login` - Login page
+- `POST /login` - Authentication endpoint
+- `POST /logout` - Logout endpoint
+- `GET /dashboard` - Main application dashboard (protected)
+- `GET /players` - Get all players for authenticated user
+- `POST /players` - Add new player for authenticated user
+- `PUT /players/:id` - Update existing player
+- `DELETE /players/:id` - Delete player
+
+## Future Enhancements
+
+- Password hashing for improved security
+- Advanced statistics calculations (batting average over time, etc.)
+- Data export functionality (CSV, JSON)
+- Player photo uploads
+- Team management features
+- Advanced search and filtering options
+
+# AI Usage Statement
+ChatGPT was used as a resource similar to Google, StackOverflow, and other online documentation. Specifically, it was used to ask for
+
+- Clarification of the assignment requirements.
+- Examples of CSS frameworks and session secret keys
+- Ideas for how to implement the technical and design achievement
+- Readme formatting
+
+I reviewed and edited all generated examples to make sure I understood them and that they met the assignment requirements.
+All final code and design choices were my own.
