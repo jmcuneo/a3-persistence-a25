@@ -2,6 +2,9 @@
 
 https://a3-jackrichard.onrender.com
 
+__I had some strange behavior with Render where occasionally the site throws Not Found errors, 
+but after some refreshing, it comes back.__
+
 This application is designed to make simple link trees that you can share with a URL.
 
 It uses GitHub login to determine a username for the authenticated user, and lets them edit 
