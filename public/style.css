@@ -1,0 +1,3 @@
+a:not(.btn):not(.navbar-brand) {
+    text-decoration: underline;
+}
