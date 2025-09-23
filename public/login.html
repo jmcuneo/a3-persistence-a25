@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="description" content="Login to the bucket list site where the user can log in, add goals, and update and delete goals."/>
+    <title>Log in – Bucket List</title>
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    <script src="/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="css/main.css" />
+    <script src="js/main.js" defer></script>
+</head>
+<body class="bg-light">
+  <header>
+    <nav class="navbar navbar-dark bg-dark" role="navigation" aria-label="Primary">
+      <div class="container">
+        <span class="navbar-brand">🪣 Bucket List 🪣</span>
+      </div>
+    </nav>
+  </header>
+  <main class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-12 col-sm-10 col-md-6 col-lg-5">
+        <div class="card shadow-sm">
+          <div class="card-body p-4">
+            <h1 class="h4 mb-4 text-center">Log in</h1>
+            <section class="mb-3" aria-labelledby="signinHelpTitle">
+            <h2 id="signinHelpTitle" class="h6">How to sign in</h2>
+            <ul class="mb-0">
+                <li>Use <strong>Continue with GitHub</strong>, or log in with a demo account:</li>
+                <li><code>bob@gmail.com / 123</code> or <code>joe@gmail.com / 456</code></li>
+                <li>You can also <strong>create an account</strong> by just typing in an email, that hasn't been used for an account before, and a password. From there an account will be created!</li>
+            </ul>
+            </section>
+            <div class="d-grid mb-3">
+                <a class="btn btn-dark" href="/auth/github" aria-label="Continue with GitHub">Continue with GitHub</a>
+            </div>
+            <div class="text-center text-muted mb-2">or</div>
+            <form id="loginForm" class="needs-validation" novalidate>
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email *</label>
+                    <input id="email" name="email" type="email" class="form-control" required autocomplete="email" aria-describedby="emailHelp">
+                    <div id="emailHelp" class="form-text">
+                        Enter your email address (example: <code>name@gmail.com</code>).
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="password" class="form-label">Password *</label>
+                    <input id="password" name="password" type="password" class="form-control" required autocomplete="current-password" aria-describedby="pwHelp">
+                    <div id="pwHelp" class="form-text">
+                        For the demo accounts, use <code>123</code> or <code>456</code>.
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Log in</button>
+            </form>
+            <div id="ok" class="alert alert-success mt-3 d-none" role="status" aria-live="polite"></div>
+            <div id="err" class="alert alert-danger mt-3 d-none" role="alert" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
