@@ -2,7 +2,7 @@
 
 This assignment builds off of my A2 assignent, a prototype two-tier web application where users can place, edit, and delete coffee and food orders.  
 Built using **HTML, CSS, JavaScript, and Node.js**, with active client–server communication.  
-**Render Link:** https://a2-kyrabrown.onrender.com/
+**Render Link:** https://a3-persistence-a25-kyra.onrender.com
 
 ## How to Run
 1. Clone or fork this repository.  
@@ -67,12 +67,12 @@ Routes:
 - Kept the existing derived field: readyInMin computed server-side (getPrepTimeInMin) from drink/food—nice example of server logic beyond CRUD
 
 - **General**  
-Achieved at least 90% on the `Performance`, `Best Practices`, `Accessibility`, and `SEO` tests using Google [Lighthouse](https://pagespeed.web.dev/analysis/https-a2-kyrabrown-onrender-com/ptyk7sgfoi?form_factor=desktop)
+Achieved at least 90% on the `Performance`, `Best Practices`, `Accessibility`, and `SEO` tests using Google [Lighthouse](https://pagespeed.web.dev/analysis/https-a3-persistence-a25-kyra-onrender-com/eidhh6z4p3?form_factor=desktop)
 
 ![title](Images/lighthouse.png)
 - Performance = 99%
-- Best Practices = 96%
 - Accesibility = 100%
+- Best Practices = 96%
 - SEO = 90%
 
 ## Deliverables
