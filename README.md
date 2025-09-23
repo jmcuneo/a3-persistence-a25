@@ -33,6 +33,8 @@ The goal of this application is to create a web application that allows users to
 - **Tech Achievement 1**:  Other hosting service (Failed)
 I tried using vercel to host my website. This didn't work as you can see my link at the top of this README is Render. Vercel forces you to have endpoints as severless, also demanding a /api prefix before every endpoint. A good thing about vercel, much like Render, is that it deploys automatically upon commit. I am also familar with vercel, using it to host many projects in the past, but unfortuntly, it didn't work out this time.
 
+I also tried to use Railway but that would require me to change the GitHub redirected URL after the implementation with Render, ultimitly deciding against it
+
 - **Tech Achievement 2**: I used OAuth authentication via the GitHub strategy. (10 pts)
 This was quite difficult in terms of debugging. One big breakthrough I had was finding this document: https://stackoverflow.com/questions/56106875/passport-req-user-is-undefined-when-using-github-strategy which led to me manually saving the session cookie, leading to successful auth. Overall, I used a lot of googling and referencing guides. The user will login via github, adding them to the usersCollection in my database, and will be presented with the tasks they already had specific to their user_id, and have the ability to add, edit, and delete tasks at will.
 
