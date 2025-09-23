@@ -1,6 +1,6 @@
 // FRONT-END (CLIENT) JAVASCRIPT HERE
 
-// ---- helpers ----
+// helper functions
 const byId = (id) => document.getElementById(id);
 const esc = (s) =>
   String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -14,7 +14,7 @@ function getId(doc) {
   return String(v);
 }
 
-// ---- render table ----
+// render table 
 function updateResults(rows = []) {
   const resultsBody = byId("results-body");
   if (!resultsBody) return;
@@ -38,7 +38,7 @@ function updateResults(rows = []) {
   });
 }
 
-// ---- show/hide login vs app ----
+// show login hid app and vice versa
 function showApp(loggedIn) {
   const login = byId("login-section"); // matches index.html
   const app   = byId("app");  // matches index.html
@@ -47,7 +47,7 @@ function showApp(loggedIn) {
   app.hidden   = !loggedIn;
 }
 
-// ---- API calls ----
+// API calls 
 const submit = async (event) => {
   event.preventDefault();
   console.log("submitting data..");
@@ -84,7 +84,7 @@ const getResults = async () => {
   console.log("data:", info);
 };
 
-// ---- table actions (edit/delete) via delegation ----
+// table edit and delete buttons
 async function onResultsTableClick(e) {
   const deleteBtn = e.target.closest(".delete-btn");
   const editBtn   = e.target.closest(".edit-btn");
@@ -147,7 +147,7 @@ async function onResultsTableClick(e) {
   }
 }
 
-// ---- auth ----
+// authenticate usre
 async function checkAuth() {
   const res = await fetch("/auth/me", { credentials: 'same-origin' });
   const me = await res.json();
@@ -182,7 +182,7 @@ async function loadProfile() {
   }
 }
 
-// ---- wire everything AFTER DOM is ready ----
+// wire everything AFTER DOM is ready 
 window.addEventListener("DOMContentLoaded", () => {
   byId("submit-btn")   ?.addEventListener("click", submit);
   // byId("show-results") ?.addEventListener("click", getResults);
