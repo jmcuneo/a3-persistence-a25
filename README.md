@@ -1,136 +1,171 @@
-Assignment 3 - Persistence: Two-tier Web Application with Database, Express server, and CSS template
-===
+# A3 Updated Coffee Shop Orders ☕🍂
 
-Check out the [CS 4241 Guides](https://github.com/jmcuneo/cs4241-guides) for help with the technologies discussed in this assignment.
+This assignment builds off of my A2 assignent, a prototype two-tier web application where users can place, edit, and delete coffee and food orders.  
+Built using **HTML, CSS, JavaScript, and Node.js**, with active client–server communication.  
+**Render Link:** https://a2-kyrabrown.onrender.com/
 
-This assignnment continues where we left off, extending it to use the most popular Node.js server framework (express), 
-a database (mongodb), and a CSS application framework / template of your choice (Boostrap, Material Design, Semantic UI, Pure etc.)
+## How to Run
+1. Clone or fork this repository.  
+2. Install dependencies (only `mime` is required):  
+   `npm install`
+3. Start the server:  
+  `node server.improved.js`
+4. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-Baseline Requirements
+## Baseline Requirements
+For A3, I...
+- Created a server using **Express**.
+- Added **login and logout** functionality with **Results** functionality which shows all data associated with a logged in user (shown in top bar)
+- Updated the existing **Form/Entry** functionality which allows users to *add*, *modify*, and *delete* data
+- Used **MongoDB** for persistent data storage in between server sessions
+- Used the CSS Frameowrk **Tailwind** to do the bulk of my styling for me
+
+- **HTML**  
+  - Text inputs for username and password in the login form (`#login-username`, `#login-password`).
+  - Text inputs for name, drink, food in the order form (`#yourname`, `#yourdrink`, `#yourfood`).
+  - Proper `<label for=...>` pairs and required attributes for accessible, validated inputs.
+  - To fully satisfy “various flavors” (textarea / checkboxes / radio), add minimal extras to your order form (super quick):
+    - Radio buttons (ex.size): Small/Medium/Large
+    - Checkboxes (ex. add-ons): Oat milk / Extra shot / Whipped cream
+    - Textarea (ex. special instructions): No ice, etc
+
+  - Can display all data for a particular authenticated user:
+    - The table in “All Orders (results)” renders rows from /results for that specifc signed in user
+    - On the server, /results filters by the current req.session.userId, so the table shows only the logged-in user’s orders (not everyone’s)
+    = This meets the assignment’s “different from previous assignment” requirement (user-scoped, not global).
+
+- **HTML**  
+  - Switched to Tailwind via CDN for the primary styling (framework-first approach)   
+  - Kept overrides minimal, mainly used main.css for fonts or fallback
+  - Accessibility improvements: high contrast colors, adding `aria-hidden="true"` for screen readers to skip over emojis in menu, focus-visible states, labeled form controls
+
+- **JavaScript**  
+  - Front-end JS (in `js/main.js`) handles:
+    - Auth: POST `/auth/login`, reads responses, toggles the UI (shows #app after login)
+    - Updated: POST `/submit` to create, GET `/results` to refresh and render the table using express
+    - Updated Edit/Delete: POST `/edit` and `/delete`, then re-render using express
+    - Rendering: JS populates `#results-body` with the current user’s orders so the UI stays in sync with the server.
+    - Have clearly labeled buttons for Edit, Delete, and Submit functionaltiy
+If you haven’t added the Edit/Delete buttons yet, just render them per row and wire to /edit and /delete—you already have the endpoints
+
+- **Node.js**  
+  - *Express* server with JSON parsing and static serving from `public/` and `views/` pages.
+  - Sessions via express-session + secure httpOnly cookie; used to associate requests with the logged-in user
+Authentication routes:
+- `POST /auth/login`: creates a user if new (hashing with bcrypt), or logs in existing users
+- `GET /auth/me`: returns auth state
+- `POST /auth/logout`: destroys session
+MongoDB persistence:
+- Connected via MongoDB Atlas URI; created users and orders collections; unique index on users.username
+- All order operations are scoped by userId (ObjectId from the session)
+Routes:
+- `GET /results` (read current user’s orders),
+- `POST /submit` (create order; also computes readyInMin),
+- `POST /edit` (update order + recompute readyInMin),
+- `POST /delete` (delete order)
+
+- Kept the existing derived field: readyInMin computed server-side (getPrepTimeInMin) from drink/food—nice example of server logic beyond CRUD
+
+- **General**  
+Achieved at least 90% on the `Performance`, `Best Practices`, `Accessibility`, and `SEO` tests using Google [Lighthouse](https://pagespeed.web.dev/analysis/https-a2-kyrabrown-onrender-com/ptyk7sgfoi?form_factor=desktop)
+
+![title](Images/lighthouse.png)
+- Performance = 99%
+- Best Practices = 96%
+- Accesibility = 100%
+- SEO = 90%
+
+## Deliverables
+### 1. Converted server to Express
+- Rewrote the Node.js server to use **Express**.  
+- Middleware handles:
+  - Serving static files from `public/` and `views/`.  
+  - Parsing JSON bodies (`express.json()`).  
+  - Managing sessions with `express-session`.
+
+### 2. Persistent data in MongoDB
+- Connected to **MongoDB Atlas** using credentials in `.env`.  
+- Created `users` and `orders` collections.  
+- Orders store: `userId`, `name`, `drink`, `food`, `createdOn`, and a derived `readyInMin`.  
+- Users collection enforces unique usernames.
+
+### 3. User accounts and login
+- **Account creation / login** combined into `/auth/login`:  
+  - New users: password hashed with **bcrypt** and inserted.  
+  - Existing users: password validated with `bcrypt.compare`.  
+- **Sessions**:  
+  - On login, `req.session.userId` is set.  
+  - An HTTP-only session cookie links the browser to this session.  
+- **Protected routes**:  
+  - `requireAuth` middleware blocks access unless `req.session.userId` is present.  
+  - Routes like `/results`, `/submit`, `/edit`, `/delete` only work for logged-in users.  
+- **Profile route**: `/auth/profile` returns safe user info (username, createdAt) without the password hash. Displayed in the UI above the results table.
+
+### 4. Front-end functionality
+- **Login form** with username/password.  
+- **Order form** for name, drink, and food (all required).  
+- **Results table** shows only the logged-in user’s orders.  
+- Each row has **Edit** and **Delete** buttons that call `/edit` and `/delete`.  
+- User info bar shows “Signed in as … • Account created …” after login.  
+
+### 5. Styling with Tailwind
+- CSS handled via **TailwindCSS CDN**.  
+- Colors/fonts chosen for a cozy coffee shop theme.  
+- Accessibility:
+  - Semantic HTML tags (`header`, `main`, `section`, `footer`) 
+  - Labeled inputs with `for`/`id` 
+  - Skip link for keyboard users
+  - Color contrast and focus-visible states
+  - `aria-live` for login messages
+
+### 6. Deployment to Render
+- Deployed to Render with proper environment variables saved in Render with gitignore.  
+- Verified that the site loads and login/order features work  
+- url: https://a2-kyrabrown.onrender.com/
+
+### 7. Naming scheme
+- Repo and pull request both follow the scheme: `a3-KyraBrown`.
+
+
+## AI Usage
+I used Chat GPT to explain concepts used in this assignment.  It came up with some good ideas to optimize my code such as encrypting the passowrds.  It also helped me utilize tailwind and walked me through the steps to replace my main.css with the CDN tailwind and implementing that right into my indes.html.  Here, I learned how to make custom color pallets with a tailwind config, all inside my html file.  This front end UI part was the main area I used ChatGPT for in this assignment.  Also helped me improved accesibility by offering ideas like aria-hidden="true" for screen reader.
+
 ---
 
-Your application is required to implement the following functionalities:
+## Sources Consulted
+https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction
+https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/thead
+https://cloud.mongodb.com/v2/68cff3dd968e334e1843f3cb#/security/network/accessList
+https://www.mongodb.com/docs/manual/core/security-users/
+https://tailwindcss.com/
+https://www.w3schools.com/js/js_promise.asp
+https://tailwindcss.com/docs/colors
+https://tailwindcss.com/docs/theme
+https://github.com/jmcuneo/cs4241-guides/blob/master/using.express.md?plain=1
+https://github.com/jmcuneo/cs4241-guides/blob/master/using.mongodb.md
+https://stackoverflow.com/questions/13904291/how-to-implement-login-remember-me-using-cookies-in-express-js
+https://expressjs.com/en/resources/middleware/cookie-session.html
 
-- (15 points) a `Server`, created using Express (no alternatives will be accepted for this assignment)
-- (10 points) a `Results` functionality which shows all data associated with a logged in user (except passwords)
-- (15 points) a `Form/Entry` functionality which allows users to add, modify, and delete data items (must be all three!) associated with their user name / account.
-- Persistent data storage in between server sessions using [mongodb](https://www.mongodb.com/cloud/atlas) (you *must* use mongodb for this assignment). You can use either the [official mongodb node.js library](https://www.npmjs.com/package/mongodb) or use the [Mongoose library](https://www.npmjs.com/package/mongoose), which enables you to define formal schemas for your database. Please be aware that the course staff cannot provide in-depth support for use of Mongoose.  (15 pts.)
-- (10 points) Use of a [CSS framework or template](https://github.com/troxler/awesome-css-frameworks). This should do the bulk of your styling/CSS for you and be appropriate to your application. For example, don't use [NES.css](https://nostalgic-css.github.io/NES.css/) (which is awesome!) unless you're creating a game or some type of retro 80s site.
-
-Your application is required to demonstrate the use of the following concepts:  
-
-HTML:  
-- (5 points) HTML input tags and form fields of various flavors (`<textarea>`, `<input>`, checkboxes, radio buttons, etc.)
-- HTML that can display all data *for a particular authenticated user*. Note that this is different from the last assignnment, which required the display of all data in memory on the server.
-
-Note that it might make sense to have two pages for this assignment, one that handles login / authentication and one that contains the rest of your application. For example, when visiting the home page for the assignment, users could be presented with a login form. After submitting the login form, if the login is successful, they are taken to the main application. If they fail, they are sent back to the login to try again. For this assignment, it is acceptable to simply create new user accounts upon login if none exist; however, you must alert your users to this fact.  
-
-CSS:  
-- CSS styling should primarily be provided by your chosen template/framework. Oftentimes a great deal of care has been put into designing CSS templates; don't override their stylesheets unless you are extremely confident in your graphic design capabilities. The idea is to use CSS templates that give you a professional-looking design aesthetic without requiring you to be a graphic designer yourself.
-
-JavaScript:  
-- At minimum, a small amount of front-end JavaScript to get / fetch data from the server. See the [previous assignment](https://github.com/jmcuneo/a2-shortstack-a25) for reference.
-
-Node.js:  
-- A server using Express and a persistent database (mongodb).
-
-General:  
-- (10 points) Your site should achieve at least 90% on the `Performance`, `Best Practices`, `Accessibility`, and `SEO` tests using Google [Lighthouse](https://developers.google.com/web/tools/lighthouse) (don't worry about the PWA test, and don't worry about scores for mobile devices). Test early and often so that fixing problems doesn't lead to suffering at the end of the assignment. 
-
-Deliverables
----
-
-Do the following to complete this assignment:
-
-1. Implement your project with the above requirements. I'd begin by converting your A2 assignment. First, change the server to use express. Then, modify the server to use mongodb instead of storing data locally. Last but not least, implement user accounts and login. User accounts and login is often the hardest part of this assignment, so budget your time accordingly.
-2. If you developed your project locally, deploy your project to Render (unless completing the alternative server technical acheivement described below), and fill in the appropriate fields in your package.json file.
-3. Test your project to make sure that when someone goes to your main page on Render (or an alternative server), it displays correctly.
-4. Ensure that your project has the proper naming scheme `a3-FirstnameLastname` so we can find it.
-5. Fork this repository and modify the README to the specifications below.
-6. Create and submit a Pull Request to the original repo. Name the pull request using the following template: `a3-FirstnameLastname`.
-
-Acheivements
----
-
-Below are suggested technical and design achievements. You can use these to help boost your grade up to an A and customize the assignment to your personal interests, for a maximum twenty additional points and a maximum grade of a 100%. These are recommended acheivements, but feel free to create/implement your own... just make sure you thoroughly describe what you did in your README, why it was challenging, and how many points you think the achievement should be worth. ALL ACHIEVEMENTS MUST BE DESCRIBED IN YOUR README IN ORDER TO GET CREDIT FOR THEM.
-
-*Technical*
-- (10 points) Implement OAuth authentication, perhaps with a library like [passport.js](http://www.passportjs.org/). *You must either use Github authenticaion or provide a username/password to access a dummy account*. Course staff cannot be expected, for example, to have a personal Facebook, Google, or Twitter account to use when grading this assignment. Please contact the course staff if you have any questions about this. THIS IS THE HARDEST ACHEIVEMENT OFFERED IN WEBWARE. You have been warned!  
-- (5 points) Instead of Render, host your site on a different service. Find a service that is reputable and has a free tier. Post your findings on Slack in the #assignment3 channel. DO NOT feel compelled to purchase a paid tier from any service, although if you already have one, you are welcome to use it. Make sure to describe this a bit in your README. What was better about using the service you chose as compared to Render? What (if anything) was worse? 
-- (5 points) Get 100% (not 98%, not 99%, but 100%) in all four lighthouse tests required for this assignment.  
-
-*Design/UX*
-- (10 points) Make your site accessible using the [resources and hints available from the W3C](https://www.w3.org/WAI/). Implement/follow twelve tips from their [tips for writing](https://www.w3.org/WAI/tips/writing/), [tips for designing](https://www.w3.org/WAI/tips/designing/), and [tips for development](https://www.w3.org/WAI/tips/developing/). *Note that all twelve must require active work on your part*. For example, even though your page will most likely not have a captcha, you don't get this as one of your twelve tips to follow because you're effectively 
-getting it "for free" without having to actively change anything about your site. Contact the course staff if you have any questions about what qualifies and doesn't qualify in this regard.
-List each tip that you followed and describe what you did to follow it in your site.
-- (5 points) Describe how your site uses the CRAP principles in the Non-Designer's Design Book readings. Which element received the most emphasis (contrast) on each page? How did you use proximity to organize the visual information on your page? What design elements (colors, fonts, layouts, etc.) did you use repeatedly throughout your site? How did you use alignment to organize information and/or increase contrast for particular elements. Write a paragraph of at least 125 words *for each of four principles* (four paragraphs, 500 words in total). 
+to do:
+add ALL data related to user (except password) 
+- maybe shown after login or under restuls header above table
+  add this to the README
 
 
-FAQ
----
-**Q: Am I required modify my A2 submission for this assignment?**
+## Challenges / Additional Features and Changes
+Created 2 collections, one for `Users` and one for `Orders`.
+Got to use some database knowledge and linked the two tables by having the objectID of the user be a foreign key in each order.
 
-No. If you want to start fresh for A3, you are welcome to do so. The option to start with A2 is simply there as a convenience for you.
+Created an encrypted passowrd using `bcrypt `to allow for a more secure database (not storing the literal string)
+- `npm i express express-session mongodb bcrypt dotenv`
 
-**Q: Which CSS framework should I use? How do I use it?**
+Used a random hex string to get the "session secret" instead of a simple string.
+- `node -e "console.log(require('crypto').randomBytes(64).toString('hex'))" to get session secret`
 
-This is for you to figure out. While we do require Express and MongoDB for this assignment, we do not require a specific CSS framework, so we are not going to be discussing a specific one. You will be responsible for choosing a CSS framework and learning how to use it.
+Originally there was a results button to update the table of orders, now the table updates autoamtically by calling the update results button instead of having it triggered by a button manually
 
-**Q: How do I keep my .env file out of my git repo?**
+Saved information to connect to database (endpoint) like password and host in a `.env` file for better security
 
-Create a .gitignore file on your local machine and list your .env file in it. Note that while your .env file should NOT appear in your repo, you will still want to [add it to your Render project](https://render.com/docs/configure-environment-variables) so that your website runs successfully.
+Used cookie based session using express-session.  After a successful login, the server puts the user’s _id into the session, and the browser gets an HTTP-only cookie that identifies that session on future requests. Any “protected” route checks the session (the requireAuth middleware). If it finds req.session.userId, the request is allowed; otherwise it returns 401.  On login, verify with bcrypt.compare(password, user.passwordHash).  Then, on success, set req.session.userId = ..
 
-**Q: I'm confused about how user accounts work for this assignment.**
-
-For the base requirements (discounting the achievements), it should follow this logic:
-
-1. If the user logs in and the account does not exist, create the account and inform the user the account has been created.
-2. If the user logs in and the account exists but the password is incorrect, inform the user.
-3. If the user logs in, the account exists, and the password is correct, then take the user to the page that shows the data specific to the user.
-
-Note that implementing some of the technical achievements may override this requirement, which is fine.
-
-**Q: I'm getting a syntax error when trying to connect to MongoDB using the code in the tutorial.**
-
-Your version of Node may be outdated. Check out [this link](https://stackoverflow.com/questions/77749884/session-options-session-syntaxerror-unexpected-token-mongoose-give-a) for more information.
-
-**Q: Do I have to handle multiple user accounts?**
-
-No. You only need one dummy account UNLESS you are doing the GitHub login technical achievement. Make sure you mention in your README how the user should log in!
-
-**Q: If we use OAuth for logging in, do we still need the same pattern of behavior from the website when logging in (as described above)?**
-
-Yes, insofar as the logged in user should still be taken to a page with the user's data, the login should fail for the incorrect password, and a new account should be created if the username is unrecognized.
-
-Note that if you are doing OAuth, this last part might be difficult (especially if you are doing GitHub authentication). If that's the case, then the user should be taken to a page where they can create an account for your site.
-
-**Q: Does "HTML input tags and form fields of various flavors" mean that we need to use multiple different kinds of inputs, or does it mean that we just need to use some form of input?**
-
-You should have at least two different input types for this assignment. The purpose is to show your understanding beyond the simple `input` type you saw in A2.
-
-**Q: Am I allowed to use other libraries/frameworks/etc. in this assignment?**
-
-Yes, so long as those are IN ADDITION TO Express, MongoDB, and a CSS framework of your choice. Describe in your README any additional libraries or frameworks you used for this assignment. Also remember that the staff might not be familiar with these, so we may be unable to help you if you run into technical problems.
-
-
-Sample Readme (delete the above when you're ready to submit, and modify the below so with your links and descriptions)
----
-
-## Your Web Application Title
-
-Your Render (or alternative server) link e.g. http://a3-joshua-cuneo.render.me
-
-Include a very brief summary of your project here. Images are encouraged, along with concise, high-level text. Be sure to include:
-
-- the goal of the application
-- challenges you faced in realizing the application
-- what authentication strategy you chose to use and why (choosing one because it seemed the easiest to implement is perfectly acceptable)
-- what CSS framework you used and why
-  - include any modifications to the CSS framework you made via custom CSS you authored
-- a list of Express middleware packages you used and a short (one sentence) summary of what each one does. If you use a custom function, please add a little more detail about what it does.
-
-## Technical Achievements
-- **Tech Achievement 1**: I used OAuth authentication via the GitHub strategy
-
-### Design/Evaluation Achievements
-- **Design Achievement 1**: I followed the following tips from the W3C Web Accessibility Initiative...
+Add logical flow of webpage where login page and nothing else (hide app page), then once user authenticated, then show app portion of the webpage.
