@@ -179,3 +179,54 @@ MongoDB Atlas for database hosting.
 Render and Vercel for deployment.
 
 
+### Design Achievement: Accessibility (12 W3C Tips)
+
+I implemented the following accessibility improvements based on W3C guidance:
+
+1. **Provide text alternatives for non-text content**  
+   - Added `aria-label` attributes to buttons (e.g., Logout, Login).  
+   - Navbar brand and links have descriptive text instead of icons only.
+
+2. **Use sufficient color contrast**  
+   - Chose Bootstrap’s dark blue and accent colors with high contrast ratios.  
+   - Verified that buttons and table headers pass WCAG AA contrast levels.
+
+3. **Ensure form elements have labels**  
+   - All `<input>` elements (username, password, hours, tips, restaurant) include `<label for="...">` associations.
+
+4. **Use meaningful page titles**  
+   - Set `<title>Shift Tracker — A3</title>` for clarity in browser tabs and assistive technologies.
+
+5. **Provide clear instructions and feedback**  
+   - Form validation uses Bootstrap’s `.invalid-feedback` to explain errors.  
+   - Login form explains that a new account will be created if one does not exist.
+
+6. **Use headings and landmarks correctly**  
+   - Structured headings with `<h3>` and `<h4>` for sections like “My Shifts” and “Stats”.  
+   - Used `<nav>` for navigation and `<main>` for main content.
+
+7. **Make content adaptable and responsive**  
+   - Bootstrap grid ensures layouts adjust across desktop and mobile.  
+   - Table and forms scale down gracefully with `.table-responsive` and container classes.
+
+8. **Identify the page language**  
+   - Declared `<html lang="en">` in every HTML file.
+
+9. **Support keyboard navigation**  
+   - Bootstrap’s focus states are preserved for all interactive elements.  
+   - No custom CSS removes outlines on focus.
+
+10. **Provide live region updates**  
+    - `#nav-username` includes `aria-live="polite"` so screen readers announce login status changes.
+
+11. **Avoid using only color to convey information**  
+    - Buttons include both color and descriptive text (e.g., “Save”, “Clear”).  
+    - Validation messages use text feedback, not just red borders.
+
+12. **Use consistent navigation and design patterns**  
+    - Navbar appears consistently at the top across pages.  
+    - Button styling and form layout are repeated for predictability.
+
+By implementing these 12 tips, the site is significantly more usable for people with assistive technologies, and meets the **W3C Accessibility achievement (+10 pts)**.
+
+
