@@ -1,8 +1,40 @@
 # A3 Updated Coffee Shop Orders ☕🍂
 
-This assignment builds off of my A2 assignent, a prototype two-tier web application where users can place, edit, and delete coffee and food orders.  
-Built using **HTML, CSS, JavaScript, and Node.js**, with active client–server communication.  
 **Render Link:** https://a3-persistence-a25-kyra.onrender.com
+
+## Goal of the Application
+The goal of this application is to provide a simple **coffee shop ordering system** where users can:
+- Create an account (or log in with an existing one).
+- Submit, edit, and delete their own food and drink orders.
+- View only their own orders in a results table.
+- See their account information and the prep time for each order.
+
+It demonstrates full-stack development: **Express server**, **MongoDB persistence**, **authentication**, and a **responsive front end**.
+
+## Challenges / Additional Features and Changes
+Created 2 collections, one for `Users` and one for `Orders`.
+Got to use some database knowledge and linked the two tables by having the objectID of the user be a foreign key in each order.
+
+Created an encrypted passowrd using `bcrypt `to allow for a more secure database (not storing the literal string)
+- `npm i express express-session mongodb bcrypt dotenv`
+
+Used a random hex string to get the "session secret" instead of a simple string.
+- `node -e "console.log(require('crypto').randomBytes(64).toString('hex'))" to get session secret`
+
+Originally there was a results button to update the table of orders, now the table updates autoamtically by calling the update results button instead of having it triggered by a button manually
+
+Saved information to connect to database (endpoint) like password and host in a `.env` file for better security
+
+Used cookie based session using express-session.  After a successful login, the server puts the user’s _id into the session, and the browser gets an HTTP-only cookie that identifies that session on future requests. Any “protected” route checks the session (the requireAuth middleware). If it finds req.session.userId, the request is allowed; otherwise it returns 401.  On login, verify with bcrypt.compare(password, user.passwordHash).  Then, on success, set req.session.userId = ..
+
+Add logical flow of webpage where login page and nothing else (hide app page), then once user authenticated, then show app portion of the webpage.
+
+## Authentication Strategy
+I used **session-based authentication with `express-session`**.  
+- When a user logs in, their Mongo `_id` is stored in `req.session.userId`.  
+- The server sends back an HTTP-only session cookie, which the browser automatically includes in future requests.  
+- Protected routes check for the presence of `req.session.userId`.  
+- I chose this strategy because it was the **simplest to implement**: no tokens to manage manually, and session support comes built-in with Express middleware.
 
 ## How to Run
 1. Clone or fork this repository.  
@@ -19,6 +51,21 @@ For A3, I...
 - Updated the existing **Form/Entry** functionality which allows users to *add*, *modify*, and *delete* data
 - Used **MongoDB** for persistent data storage in between server sessions
 - Used the CSS Frameowrk **Tailwind** to do the bulk of my styling for me
+  - I chose Tailwind because it gave me **professional-looking styles quickly** without writing much custom CSS.  
+  - Its utility classes made it easy to apply consistent spacing, colors, and responsive design.  
+  - I defined custom **coffee/cream colors** and fonts in Tailwind config during development.  
+  - Later, I simplified and mostly relied on **built-in Tailwind colors** (`stone`, `amber`).  
+  - Minimal inline CSS was added (e.g., fallback styles if Tailwind fails, `noscript` warning bar).
+  - Also have my main.css with my original styles for fallback as well.
+
+
+## Express Middleware Packages
+- **express.static**: Serves static files (HTML, JS, CSS) from `public/` and `views/`.
+- **express.json**: Parses incoming JSON request bodies and attaches them to `req.body`.
+- **express-session**: Manages user sessions using cookies; lets me store `req.session.userId` to persist login state.
+- **bcrypt**: Hashes passwords before saving and compares submitted passwords against stored hashes.
+- **dotenv**: Loads environment variables from a `.env` file into `process.env` (used locally).
+- **Custom `requireAuth` function**: Middleware I wrote to ensure a user is logged in before accessing protected routes. It checks `req.session.userId` and returns a 401 if missing.
 
 - **HTML**  
   - Text inputs for username and password in the login form (`#login-username`, `#login-password`).
@@ -145,27 +192,3 @@ https://github.com/jmcuneo/cs4241-guides/blob/master/using.express.md?plain=1
 https://github.com/jmcuneo/cs4241-guides/blob/master/using.mongodb.md
 https://stackoverflow.com/questions/13904291/how-to-implement-login-remember-me-using-cookies-in-express-js
 https://expressjs.com/en/resources/middleware/cookie-session.html
-
-to do:
-add ALL data related to user (except password) 
-- maybe shown after login or under restuls header above table
-  add this to the README
-
-
-## Challenges / Additional Features and Changes
-Created 2 collections, one for `Users` and one for `Orders`.
-Got to use some database knowledge and linked the two tables by having the objectID of the user be a foreign key in each order.
-
-Created an encrypted passowrd using `bcrypt `to allow for a more secure database (not storing the literal string)
-- `npm i express express-session mongodb bcrypt dotenv`
-
-Used a random hex string to get the "session secret" instead of a simple string.
-- `node -e "console.log(require('crypto').randomBytes(64).toString('hex'))" to get session secret`
-
-Originally there was a results button to update the table of orders, now the table updates autoamtically by calling the update results button instead of having it triggered by a button manually
-
-Saved information to connect to database (endpoint) like password and host in a `.env` file for better security
-
-Used cookie based session using express-session.  After a successful login, the server puts the user’s _id into the session, and the browser gets an HTTP-only cookie that identifies that session on future requests. Any “protected” route checks the session (the requireAuth middleware). If it finds req.session.userId, the request is allowed; otherwise it returns 401.  On login, verify with bcrypt.compare(password, user.passwordHash).  Then, on success, set req.session.userId = ..
-
-Add logical flow of webpage where login page and nothing else (hide app page), then once user authenticated, then show app portion of the webpage.
