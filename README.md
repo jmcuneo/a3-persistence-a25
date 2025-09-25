@@ -1,136 +1,138 @@
-Assignment 3 - Persistence: Two-tier Web Application with Database, Express server, and CSS template
-===
+## My CRUD App
 
-Check out the [CS 4241 Guides](https://github.com/jmcuneo/cs4241-guides) for help with the technologies discussed in this assignment.
-
-This assignnment continues where we left off, extending it to use the most popular Node.js server framework (express), 
-a database (mongodb), and a CSS application framework / template of your choice (Boostrap, Material Design, Semantic UI, Pure etc.)
-
-Baseline Requirements
----
-
-Your application is required to implement the following functionalities:
-
-- (15 points) a `Server`, created using Express (no alternatives will be accepted for this assignment)
-- (10 points) a `Results` functionality which shows all data associated with a logged in user (except passwords)
-- (15 points) a `Form/Entry` functionality which allows users to add, modify, and delete data items (must be all three!) associated with their user name / account.
-- Persistent data storage in between server sessions using [mongodb](https://www.mongodb.com/cloud/atlas) (you *must* use mongodb for this assignment). You can use either the [official mongodb node.js library](https://www.npmjs.com/package/mongodb) or use the [Mongoose library](https://www.npmjs.com/package/mongoose), which enables you to define formal schemas for your database. Please be aware that the course staff cannot provide in-depth support for use of Mongoose.  (15 pts.)
-- (10 points) Use of a [CSS framework or template](https://github.com/troxler/awesome-css-frameworks). This should do the bulk of your styling/CSS for you and be appropriate to your application. For example, don't use [NES.css](https://nostalgic-css.github.io/NES.css/) (which is awesome!) unless you're creating a game or some type of retro 80s site.
-
-Your application is required to demonstrate the use of the following concepts:  
-
-HTML:  
-- (5 points) HTML input tags and form fields of various flavors (`<textarea>`, `<input>`, checkboxes, radio buttons, etc.)
-- HTML that can display all data *for a particular authenticated user*. Note that this is different from the last assignnment, which required the display of all data in memory on the server.
-
-Note that it might make sense to have two pages for this assignment, one that handles login / authentication and one that contains the rest of your application. For example, when visiting the home page for the assignment, users could be presented with a login form. After submitting the login form, if the login is successful, they are taken to the main application. If they fail, they are sent back to the login to try again. For this assignment, it is acceptable to simply create new user accounts upon login if none exist; however, you must alert your users to this fact.  
-
-CSS:  
-- CSS styling should primarily be provided by your chosen template/framework. Oftentimes a great deal of care has been put into designing CSS templates; don't override their stylesheets unless you are extremely confident in your graphic design capabilities. The idea is to use CSS templates that give you a professional-looking design aesthetic without requiring you to be a graphic designer yourself.
-
-JavaScript:  
-- At minimum, a small amount of front-end JavaScript to get / fetch data from the server. See the [previous assignment](https://github.com/jmcuneo/a2-shortstack-a25) for reference.
-
-Node.js:  
-- A server using Express and a persistent database (mongodb).
-
-General:  
-- (10 points) Your site should achieve at least 90% on the `Performance`, `Best Practices`, `Accessibility`, and `SEO` tests using Google [Lighthouse](https://developers.google.com/web/tools/lighthouse) (don't worry about the PWA test, and don't worry about scores for mobile devices). Test early and often so that fixing problems doesn't lead to suffering at the end of the assignment. 
-
-Deliverables
----
-
-Do the following to complete this assignment:
-
-1. Implement your project with the above requirements. I'd begin by converting your A2 assignment. First, change the server to use express. Then, modify the server to use mongodb instead of storing data locally. Last but not least, implement user accounts and login. User accounts and login is often the hardest part of this assignment, so budget your time accordingly.
-2. If you developed your project locally, deploy your project to Render (unless completing the alternative server technical acheivement described below), and fill in the appropriate fields in your package.json file.
-3. Test your project to make sure that when someone goes to your main page on Render (or an alternative server), it displays correctly.
-4. Ensure that your project has the proper naming scheme `a3-FirstnameLastname` so we can find it.
-5. Fork this repository and modify the README to the specifications below.
-6. Create and submit a Pull Request to the original repo. Name the pull request using the following template: `a3-FirstnameLastname`.
-
-Acheivements
----
-
-Below are suggested technical and design achievements. You can use these to help boost your grade up to an A and customize the assignment to your personal interests, for a maximum twenty additional points and a maximum grade of a 100%. These are recommended acheivements, but feel free to create/implement your own... just make sure you thoroughly describe what you did in your README, why it was challenging, and how many points you think the achievement should be worth. ALL ACHIEVEMENTS MUST BE DESCRIBED IN YOUR README IN ORDER TO GET CREDIT FOR THEM.
-
-*Technical*
-- (10 points) Implement OAuth authentication, perhaps with a library like [passport.js](http://www.passportjs.org/). *You must either use Github authenticaion or provide a username/password to access a dummy account*. Course staff cannot be expected, for example, to have a personal Facebook, Google, or Twitter account to use when grading this assignment. Please contact the course staff if you have any questions about this. THIS IS THE HARDEST ACHEIVEMENT OFFERED IN WEBWARE. You have been warned!  
-- (5 points) Instead of Render, host your site on a different service. Find a service that is reputable and has a free tier. Post your findings on Slack in the #assignment3 channel. DO NOT feel compelled to purchase a paid tier from any service, although if you already have one, you are welcome to use it. Make sure to describe this a bit in your README. What was better about using the service you chose as compared to Render? What (if anything) was worse? 
-- (5 points) Get 100% (not 98%, not 99%, but 100%) in all four lighthouse tests required for this assignment.  
-
-*Design/UX*
-- (10 points) Make your site accessible using the [resources and hints available from the W3C](https://www.w3.org/WAI/). Implement/follow twelve tips from their [tips for writing](https://www.w3.org/WAI/tips/writing/), [tips for designing](https://www.w3.org/WAI/tips/designing/), and [tips for development](https://www.w3.org/WAI/tips/developing/). *Note that all twelve must require active work on your part*. For example, even though your page will most likely not have a captcha, you don't get this as one of your twelve tips to follow because you're effectively 
-getting it "for free" without having to actively change anything about your site. Contact the course staff if you have any questions about what qualifies and doesn't qualify in this regard.
-List each tip that you followed and describe what you did to follow it in your site.
-- (5 points) Describe how your site uses the CRAP principles in the Non-Designer's Design Book readings. Which element received the most emphasis (contrast) on each page? How did you use proximity to organize the visual information on your page? What design elements (colors, fonts, layouts, etc.) did you use repeatedly throughout your site? How did you use alignment to organize information and/or increase contrast for particular elements. Write a paragraph of at least 125 words *for each of four principles* (four paragraphs, 500 words in total). 
+### Important Info
+Username: `example@gmail.com`\
+Password: `Password123`\
+Website link (frontend): https://a3-persistence-a25.vercel.app/ \
+Backend link (Express server): https://a3-akaashwalker.onrender.com/ \
+GitHub link: https://github.com/Akaash-Walker/a3-persistence-a25 \
+**Note 1:** I used pnpm as the package manager for this project. From the testing that I've done, npm _should_ work. Just thought I'd mention it in case there are any issues.
+**Note 2:** The backend needs some time to warm up when the first request is made. Normally Render immediately spins up the server when you visit a page, but since the frontend is hosted on Vercel, the first request to the backend takes a bit longer. After the first request is made, subsequent requests should be significantly faster. Note again that this is only because I'm using the free tier of Render. 
 
 
-FAQ
----
-**Q: Am I required modify my A2 submission for this assignment?**
+### Summary
+* the goal of the application is to allow users to store and modify their personal information such as their name, date of birth, preferred gender, and state of residence.
+* Some of the challenges I faced:
+  * Implementing OAuth authentication with the NextJS
+  * Deploying the application on Vercel (Vercel is a serverless platform, which made it challenging to use with express, read more in the Achievements section)
+  * Managing routing using NextJS's file-based routing system alongside Express routing
+  * Rendering dynamic content while also using SSR (I've only used CSR in the past)
+* Authentication method used: OAuth with Auth0
+  * I chose to use Auth0 because I've used it in the past and also provided some bonus points for doing so. I also figured that the implementation would be fairly straightforward since I'm using NextJS. More about my experience with Auth0 in the Achievements section.
+* CSS framework used: Tailwind CSS with DaisyUI components
+  * I chose to use Tailwind since it allows me to quickly add styling, while DaisyUI provides pre-built components that are easy to customize.
+* Express middleware used:
+  * `auth0/nextjs-auth0` for OAuth authentication
+  * `mongoose` for MongoDB object modeling
+  * CORS middleware to handle cross-origin requests between NextJS frontend and Express backend
 
-No. If you want to start fresh for A3, you are welcome to do so. The option to start with A2 is simply there as a convenience for you.
+## Baseline Requirements
+- **Server**: (15 points) Implemented using Express, handling routes for user authentication and CRUD operations.
+- **Results Functionality**: (10 points) Displays all data associated with the logged-in user, excluding sensitive information like passwords (Auth0 handles this).
+- **Form/Entry Functionality**: (15 points) Users can add, modify, and delete their personal information through a form interface. Some fields cannot be modified after initial entry (email since it is used with Auth0).
+- **Persistent Data Storage**: (15 points) Utilized MongoDB Atlas for cloud-based database storage, with Mongoose for schema definition and data interaction.
+- **CSS Framework**: (10 points) Used Tailwind CSS with DaisyUI components for styling, ensuring a modern and responsive design.
 
-**Q: Which CSS framework should I use? How do I use it?**
+### HTML
+- (5 points) Used various input types including text fields, date pickers, radio buttons, and dropdowns to capture user information.
+- Displayed data is specific to the logged-in user.
 
-This is for you to figure out. While we do require Express and MongoDB for this assignment, we do not require a specific CSS framework, so we are not going to be discussing a specific one. You will be responsible for choosing a CSS framework and learning how to use it.
+### CSS
+- DaisyUI components make up the bulk of the styling, with some minor customizations using Tailwind CSS for things such as padding.
+- A sans-serif font (Avenir) from Adobe Fonts was used for a readable and modern look.
 
-**Q: How do I keep my .env file out of my git repo?**
+### JavaScript
+- JS used to make collect form data, make post request, and also fetch user data from the db to display.
 
-Create a .gitignore file on your local machine and list your .env file in it. Note that while your .env file should NOT appear in your repo, you will still want to [add it to your Render project](https://render.com/docs/configure-environment-variables) so that your website runs successfully.
+### Node.js
+- Express server handles api routes and connects to MongoDB for data persistence.
 
-**Q: I'm confused about how user accounts work for this assignment.**
+### General
+- (10 points) Achieved  ninety percent or higher in all four Lighthouse categories for each page(Performance, Best Practices, Accessibility, and SEO).
+- **!!! Add Screenshots !!!**
 
-For the base requirements (discounting the achievements), it should follow this logic:
+## Achievements
 
-1. If the user logs in and the account does not exist, create the account and inform the user the account has been created.
-2. If the user logs in and the account exists but the password is incorrect, inform the user.
-3. If the user logs in, the account exists, and the password is correct, then take the user to the page that shows the data specific to the user.
+### Technical Achievements
 
-Note that implementing some of the technical achievements may override this requirement, which is fine.
+#### Achievement 1: OAuth Authentication with Auth0 (10 points)
+**Dummy Account Info** \
+Username: `example@gmail.com` \
+Password: `Password123`
+- I implemented Auth0 authentication using the `@auth0/nextjs-auth0` library. This was challenging because the [Auth0 quickstart](https://auth0.com/docs/quickstart/webapp/nextjs/01-login) integration wasn't entirely descriptive, whereas the [GitHub](https://github.com/auth0/nextjs-auth0) page had a lot more detail. Once I found this GitHub page, it made the implementation much easier.
 
-**Q: I'm getting a syntax error when trying to connect to MongoDB using the code in the tutorial.**
-
-Your version of Node may be outdated. Check out [this link](https://stackoverflow.com/questions/77749884/session-options-session-syntaxerror-unexpected-token-mongoose-give-a) for more information.
-
-**Q: Do I have to handle multiple user accounts?**
-
-No. You only need one dummy account UNLESS you are doing the GitHub login technical achievement. Make sure you mention in your README how the user should log in!
-
-**Q: If we use OAuth for logging in, do we still need the same pattern of behavior from the website when logging in (as described above)?**
-
-Yes, insofar as the logged in user should still be taken to a page with the user's data, the login should fail for the incorrect password, and a new account should be created if the username is unrecognized.
-
-Note that if you are doing OAuth, this last part might be difficult (especially if you are doing GitHub authentication). If that's the case, then the user should be taken to a page where they can create an account for your site.
-
-**Q: Does "HTML input tags and form fields of various flavors" mean that we need to use multiple different kinds of inputs, or does it mean that we just need to use some form of input?**
-
-You should have at least two different input types for this assignment. The purpose is to show your understanding beyond the simple `input` type you saw in A2.
-
-**Q: Am I allowed to use other libraries/frameworks/etc. in this assignment?**
-
-Yes, so long as those are IN ADDITION TO Express, MongoDB, and a CSS framework of your choice. Describe in your README any additional libraries or frameworks you used for this assignment. Also remember that the staff might not be familiar with these, so we may be unable to help you if you run into technical problems.
+#### Achievement 2: Next.js with Express (Asking 5 points)
+- I used Next.js's file-based routing system alongside Express routing. Next.js handles the frontend routing, while Express handles the backend API routes. This proved to be challenging when trying to deploy to vercel, as express is a long-running process. The preferable solution would have been to just use the Next.js API routes, but this assignment required the use of Express. Personally I have nothing wrong with Express, and I do actually like it, but I definitely would not have chosen to use NextJS if I had known that it would not play nice with Express. 
+- I implemented (some) server-side rendering (SSR) using Next.js. This was a new to me, as I have only ever used client-side rendering (CSR) with React in the past. Not being able to use React hooks made it a bit challenging, but I was able to figure it out with some research. Many of the examples I saw online brought the db connection logic into the component file, but I instead used the "use server" directive to make get and post requests using axios. 
 
 
-Sample Readme (delete the above when you're ready to submit, and modify the below so with your links and descriptions)
----
+#### Achievement 3: Alternative deployment on Vercel (5 points)
+- I deployed the application on Vercel. This proved to be a massive headache because Vercel is serverless. I wanted to use Vercel because it's supposed to have a really easy deployment with Next.js, but due to the Express requirement, it made things much more difficult. I used a 2 pronged approach, where I hosted the frontend on Vercel and the backend on Render. This worked, but it was not ideal. I had to use CORS middleware to handle cross-origin requests between the frontend and backend, which added complexity. It also means I had to write custom deployment scripts so that each platform would have the correct code. Overall, it was a good learning experience, but I understand why it's just recommended to use the Next.js API routes. Not sure if this can be counted as an additional achievement, but it would be nice if it could. 
 
-## Your Web Application Title
+#### Achievement 4: 100% Lighthouse Scores (5 points)
+- I achieved 100% in all four Lighthouse categories (Performance, Best Practices, Accessibility, and SEO) for both pages of my application. This proved challenging since Adobe fonts cannot be hosted locally for faster load times. I was able to achieve this by preloading the font in the head of my document.
 
-Your Render (or alternative server) link e.g. http://a3-joshua-cuneo.render.me
-
-Include a very brief summary of your project here. Images are encouraged, along with concise, high-level text. Be sure to include:
-
-- the goal of the application
-- challenges you faced in realizing the application
-- what authentication strategy you chose to use and why (choosing one because it seemed the easiest to implement is perfectly acceptable)
-- what CSS framework you used and why
-  - include any modifications to the CSS framework you made via custom CSS you authored
-- a list of Express middleware packages you used and a short (one sentence) summary of what each one does. If you use a custom function, please add a little more detail about what it does.
-
-## Technical Achievements
-- **Tech Achievement 1**: I used OAuth authentication via the GitHub strategy
+![enter-data](public/lighthouse1.png)
+![my-info](public/lighthouse2.png)
 
 ### Design/Evaluation Achievements
-- **Design Achievement 1**: I followed the following tips from the W3C Web Accessibility Initiative...
+(10 points) I followed the w3 org accessibility tips for writing, designing, and developing. Here are a list of 12 specific tips I followed:
+
+#### Writing
+1. Provide clear instructions: The form the user inputs data into has clear instructions on what information is required. The "Enter data" page has examples of valid inputs for each field. It also indicates errors when the user inputs invalid data (i.e if the user puts in a non-valid email address).
+2. Unique page titles: Each page has a unique title that reflects the currently navigated page. For example, the info page is titled "My Info", while the data input page is titled "Enter Data".
+3. Use of headings and subheadings: The application uses headings and subheadings to organize input fields. For example, the "Enter Data" page has a main heading and subheadings for each section of the form.
+4. Keep content clear and consist: Simple language and formatting is used throughout the application. For example, rather than instructions on what data to input, the form has labels that guide the user at each step. In addition to this, the user's data is displayed in a table, which helps to organize and present the information clearly.
+
+#### Designing
+1. Provide sufficient contrast between foreground and background: My application uses a high contrast color scheme, which is either white text on a dark gray background (darkmode users) or black text on a white background (lightmode users). Less contrast is used for placeholder information, such as in the input fields.
+2. Color alone isn't used to convey information: I use color and descriptive buttons to convey information. DaisyUI provides a variety of button styles, one of which is a red button for destructive actions (i.e deleting data). Not only is the button red, but it also has the text "Delete" on it to further indicate its purpose.
+3. Ensure that interactive elements are easy to identify: Input fields have a strong border around them when focused, making it easy to identify which field the user is currently interacting with. Buttons also follow this patten, with a strong border when selected. This should help users who navigate the site using a keyboard rather than a mouse.
+4. Form elements have associated labels: Each input field has a label that describes what information is required. For example, the email input field has a label "Email", while the date of birth field has a label "Date of Birth". Labels are positioned above the input fields to ensure they are easily associated with the correct field. Radio buttons break this pattern, with the label positioned to the right of the button.
+
+#### Developing
+1. Identify page language and language changes: layout.tsx has a `<html lang="en">` tag, which indicates that the page is in English. Since layout.tsx is the root component, this tag should be inherited by all other components.
+2. Code reflects reading order: Much of the code is structured to reflect the reading order of the page. For example, personalinfo.tsx is the component on /enter-data that allows users to input their personal information. The code is broken down into 3 main sections: hooks, helper function, and the HTML return. To make the code easier to read, the variable order is kept consistent within all three sections. For example, the hooks are in the order of first name, last name, date of birth, email, preferred gender, and state. This same order is kept when making the post request in the helper function `handleSubmit`, as well as in the HTML return where the input fields are rendered.
+3. Associate a label with each form control: Each input has a corresponding label for the form on the /enter-data page. This should allow screen readers to properly associate the label with the input field.
+4. Code that adapts to the user's technology: I added mobile responsiveness to the application using Tailwind CSS's responsive design utilities. For example, the navbar hides the app name on small screens to save space, while the data table on the /my-info page becomes a series of cards on smaller screens to make it easily scrollable.
+
+### CRAP Principles
+
+(5 points) I wrote some info about how I implemented the CRAP principles in my application.
+
+**Contrast**
+
+To give my application the best contrast, I used a variety of design patterns to make the content stand out. For example, the font size varies between different elements on the page, with headings being larger than body text. The website uses DaisyUI's built-in color schemes, which provide good contrast between text and background colors. This includes both light and dark modes. I used a sans-serif font (Avenir) from Adobe Fonts for a clean and modern look. I chose this font because it is easy to read on both desktop and mobile devices. Buttons and input fields have distinct shapes that make them easily identifiable.
+Important elements such as buttons and headings are emphasized using larger font sizes and bright colors. Using all of these techniques allowed me to deliver a professional looking application without the hassle of developing a lot of things from scratch.
+
+**Repetition**
+
+Using repeated elements can help bring a sense of uniformity and familiarity to the user when using your application. Some examples of repeated components are the navbar, buttons, colors, and on mobile, the card layout for displaying user data. This was important to me as component design is a large part of React, especially with how much time and work it saves you. Being able to create a reusable, modifiable component allowed me to have a consistent and uniform feel throughout my application, even when things needed design tweaks. Along with this, DaisyUI’s color palate did a lot of the heavy lifting for me, as all of the pre-built components had the same theme and colors. With the power of a CSS framework and React, I was able to easily bring repeatable elements throughout my application.
+
+
+**Alignment**
+
+Alignment was something I put a lot of consideration into, especially since I made the website mobile responsive. Because of this, most elements are center aligned. This makes it much easier to fit a lot of information in, such as with tables and forms. I did make sure though that some elements remained right aligned, such as buttons. This provided a clear and understandable flow of content, as information was displayed on the left with available actions (such as delete in the “my-info” page) on the right. Center aligning things also gave me a lot of negative space, which helps to make the application feel less cluttered and easier to navigate. This can be seen in the navbar, where the tabs are center aligned to make it easy to see what available pages there are (even though there are only 2).
+
+**Proximity**
+
+Information is grouped together based on its relevance. I made sure to put some thought into the layout of the /enter-data page, such as the order of the input fields. For example, the first and last name fields are next to each other since they are closely related. The date of birth field is below these two fields, as it is also personal information but not as closely related. Next, I have preferred gender since it is also personal information. Finally, I have the state field, which is less personal information and more location based. Not only is this seen on the input forms, but this is also seen on the “my-info” page where information is grouped just as it was on the “enter-data” page, albeit with some additional fields.
+
+## Additional Libraries/Frameworks Used
+Here is a list of additional libraries used (as seen in package.json):
+- `auth0/nextjs-auth0` for OAuth authentication
+- `axios` for making HTTP requests from the frontend to the backend
+- `concurrently` for running both the NextJS frontend and Express backend simultaneously during development
+- `cors` for handling cross-origin requests between the frontend and backend
+- `daisyui` for pre-built Tailwind CSS components
+- `dotenv` for managing environment variables
+- `express` for the backend server
+- `mongodb` for the database
+- `mongoose` for MongoDB object modeling
+- `next` for the React framework
+- `nodemon` for automatically restarting the server during development
+- `react` for building the user interface
+- `react-dom` for rendering React components in the DOM
+- `ts-node` for running TypeScript files directly
+
+
