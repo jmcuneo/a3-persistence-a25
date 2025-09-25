@@ -1,0 +1,104 @@
+/* ----- Full Page Background ----- */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #d7b3ff; 
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 50px 20px;
+  min-height: 100vh;
+}
+
+/* ----- Lifted White Container ----- */
+.content-wrapper {
+  background-color: white;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25); 
+  max-width: 700px;
+  width: 100%;
+}
+
+/* ----- Todo Table Header ----- */
+.todo-table thead {
+  background-color: #911cff; 
+  color: rgb(139, 89, 255);
+}
+
+/* ----- Add Button ----- */
+.todo-add-btn {
+  background-color: #7837b4;
+  color: white;
+  border: none;
+  transition: background-color 0.3s;
+}
+
+.todo-add-btn:hover {
+  background-color: #b160fd;
+}
+
+/* ----- Task Counter ----- */
+.task-counter {
+  color: #7837b4;
+  font-weight: bold;
+  font-size: 1.1rem;
+  display: block;
+  text-align: right;
+  margin-bottom: 10px;
+}
+
+/* ----- Completed Tasks ----- */
+.completed {
+  text-decoration: line-through;
+  color: gray;
+}
+
+/* ----- Buttons in Todo Table ----- */
+.todo-table button {
+  border: none;
+}
+
+.todo-table .btn-outline-primary {
+  color: #c78bff;
+  border-color: #0d3b66;
+}
+
+.todo-table .btn-outline-primary:hover {
+  background-color: #fff599;
+  color: black;
+}
+
+.todo-table .btn-outline-success {
+  color: #198754;
+  border-color: #198754;
+}
+
+.todo-table .btn-outline-success:hover {
+  background-color: #198754;
+  color: white;
+}
+
+.todo-table .btn-outline-danger {
+  color: #dc3545;
+  border-color: #dc3545;
+}
+
+.todo-table .btn-outline-danger:hover {
+  background-color: #dc3545;
+  color: white;
+}
+
+/* ----- Logout Button ----- */
+.logout-btn {
+  background-color: #7837b4;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 8px;
+  transition: background-color 0.3s;
+}
+
+.logout-btn:hover {
+  background-color: #b160fd;
+}
