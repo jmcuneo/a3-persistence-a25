@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+</head>
+<body>
+<section class="section">
+    <div class="container">
+        <h1 class="title">Login</h1>
+
+        <!-- Login Modal -->
+        <div id="loginModal" class="modal is-active">
+            <div class="modal-background"></div>
+            <div class="modal-card">
+                <header class="modal-card-head">
+                    <p class="modal-card-title">Login</p>
+                    <!-- Optional close button -->
+                    <button class="delete" aria-label="close" onclick="closeLoginModal()"></button>
+                </header>
+                <section class="modal-card-body">
+                    <form id="loginForm">
+                        <div class="field">
+                            <label class="label" for="username">Username</label>
+                            <div class="control">
+                                <input class="input" type="text" id="username" placeholder="Enter your username" required>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label class="label" for="password">Password</label>
+                            <div class="control">
+                                <input class="input" type="password" id="password" placeholder="Enter your password" required>
+                            </div>
+                        </div>
+
+                        <p id="loginMessage" class="has-text-danger"></p>
+                    </form>
+                </section>
+                <footer class="modal-card-foot">
+                    <button class="button is-success" onclick="submitLogin()">Login</button>
+                    <button class="button" onclick="closeLoginModal()">Cancel</button>
+                </footer>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    function closeLoginModal() {
+        document.getElementById("loginModal").classList.remove("is-active");
+    }
+
+    async function submitLogin() {
+        const username = document.getElementById("username").value;
+        const password = document.getElementById("password").value;
+
+        const response = await fetch("/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, password }),
+        });
+
+        if (response.ok) {
+            // Successful login → redirect to library
+            window.location.href = "/library";
+        } else {
+            const msg = await response.json();
+            document.getElementById("loginMessage").textContent = msg.error || "Login failed";
+        }
+    }
+
+    // Optional: press Enter in input triggers login
+    document.getElementById("loginForm").addEventListener("submit", e => {
+        e.preventDefault();
+        submitLogin();
+    });
+</script>
+</body>
+</html>
