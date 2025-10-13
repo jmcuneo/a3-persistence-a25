@@ -1,0 +1,9 @@
+# robots.txt — control web crawler access
+
+User-agent: *
+Disallow: /login
+Disallow: /library
+Disallow: /api/
+Allow: /
+
+Sitemap: https://a3-mariehearst-a25.onrender.com/sitemap.xml

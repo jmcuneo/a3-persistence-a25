@@ -8,6 +8,12 @@ const app = express();
 app.use(express.static("public"));
 app.use(express.json());
 
+// Serve robots.txt
+app.get('/robots.txt', (req, res) => {
+    res.type('text/plain');
+    res.sendFile(__dirname + '/robots.txt');
+});
+
 // Session setup
 app.use(
     session({

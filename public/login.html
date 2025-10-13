@@ -5,19 +5,24 @@
     <title>Login</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+    <meta name="description" content="Login Page for a library book database.
+    Only those worthy can enter to see who has checked out what books and when.">
 </head>
 <body>
 <section class="section">
-    <div class="container">
-        <h1 class="title">Login</h1>
+    <div class="container has-text-centered">
+        <h1 class="title">Welcome to Your Library</h1>
+        <p class="subtitle">Please log in to continue</p>
+
+        <!-- Button to reopen modal -->
+        <button id="openModalButton" class="button is-link is-medium">Open Login</button>
 
         <!-- Login Modal -->
         <div id="loginModal" class="modal is-active">
-            <div class="modal-background"></div>
+            <div class="modal-background" onclick="closeLoginModal()"></div>
             <div class="modal-card">
                 <header class="modal-card-head">
                     <p class="modal-card-title">Login</p>
-                    <!-- Optional close button -->
                     <button class="delete" aria-label="close" onclick="closeLoginModal()"></button>
                 </header>
                 <section class="modal-card-body">
@@ -49,13 +54,22 @@
 </section>
 
 <script>
+    const loginModal = document.getElementById("loginModal");
+    const openModalButton = document.getElementById("openModalButton");
+
+    function openLoginModal() {
+        loginModal.classList.add("is-active");
+        openModalButton.classList.add("is-hidden");
+    }
+
     function closeLoginModal() {
-        document.getElementById("loginModal").classList.remove("is-active");
+        loginModal.classList.remove("is-active");
+        openModalButton.classList.remove("is-hidden");
     }
 
     async function submitLogin() {
-        const username = document.getElementById("username").value;
-        const password = document.getElementById("password").value;
+        const username = document.getElementById("username").value.trim();
+        const password = document.getElementById("password").value.trim();
 
         const response = await fetch("/login", {
             method: "POST",
@@ -64,19 +78,21 @@
         });
 
         if (response.ok) {
-            // Successful login → redirect to library
-            window.location.href = "/library";
+            window.location.href = "/library"; // ✅ redirect on success
         } else {
             const msg = await response.json();
             document.getElementById("loginMessage").textContent = msg.error || "Login failed";
         }
     }
 
-    // Optional: press Enter in input triggers login
-    document.getElementById("loginForm").addEventListener("submit", e => {
+    // Allow pressing Enter to log in
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
         e.preventDefault();
         submitLogin();
     });
+
+    // Hook up the open button
+    openModalButton.addEventListener("click", openLoginModal);
 </script>
 </body>
 </html>
