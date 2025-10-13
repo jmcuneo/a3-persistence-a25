@@ -75,6 +75,7 @@ async function updateTable() {
     // Edit button
     const editCell = document.createElement("td");
     const editBtn = document.createElement("button");
+    editBtn.className = "button is-small is-info"; // blue edit button
     editBtn.textContent = "Edit";
     editBtn.onclick = () => openEditForm(entry);
     editCell.appendChild(editBtn);
@@ -82,6 +83,7 @@ async function updateTable() {
     // Delete button
     const deleteCell = document.createElement("td");
     const deleteBtn = document.createElement("button");
+    deleteBtn.className = "button is-small is-danger";
     deleteBtn.textContent = "Delete";
     deleteBtn.onclick = async () => {
       await fetch("/delete", {
