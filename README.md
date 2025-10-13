@@ -9,10 +9,9 @@ The project records a full name, a book tile, the time book was checked out, and
 To help with this password feature, I installed bcrypt to encrypt passwords as well as express-session to manage sessions securely.
 
 I was challenged when I imported my server to use mongoDB and express. It was hard to get the env file to work because of a simple name missmatch which annoyed me for a while.
+Another challenge was deploying on render, as there was an issue with the package.json saying I required the env file, which doesnt make sense on render so I fixed that. 
 
 I used the Bulma CSS framework because it had a dark and light mode which I thought was interesting and could adapt to peoples preference.
-
-Include a very brief summary of your project here. Images are encouraged, along with concise, high-level text. Be sure to include:
 
 ## Technical Achievements
 - **Tech Achievement 1**: I achieved 100% on performance, accessibility, best practice, and SEO. The hardest of which was SEO, as I needed to implement a robots.txt as well as more metadata for scrappers to read.
