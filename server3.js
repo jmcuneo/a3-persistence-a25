@@ -34,7 +34,7 @@ async function connectDB() {
     await client.connect();
     const db = client.db("myFavoriteDatabase");
     collection = db.collection("myCollection");
-    console.log("✅ Connected to MongoDB");
+    console.log("Connected to MongoDB");
 }
 connectDB();
 
@@ -93,7 +93,7 @@ app.post("/delete", async (req, res) => {
     res.json(result);
 });
 
-// ✅ Update by ID
+// Update by ID
 app.post("/update", async (req, res) => {
     const { _id, name, btitle, checkeddate, returndate } = req.body;
     const result = await collection.updateOne(

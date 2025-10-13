@@ -78,7 +78,7 @@
         });
 
         if (response.ok) {
-            window.location.href = "/library"; // ✅ redirect on success
+            window.location.href = "/library"; // redirect on success
         } else {
             const msg = await response.json();
             document.getElementById("loginMessage").textContent = msg.error || "Login failed";
