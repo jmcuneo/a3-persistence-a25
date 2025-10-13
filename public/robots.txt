@@ -1,5 +1,3 @@
-# robots.txt — control web crawler access
-
 User-agent: *
 Allow: /
 
