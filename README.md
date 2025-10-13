@@ -1,10 +1,8 @@
-Assignment 3 - Persistence: Two-tier Web Application with Database, Express server, and CSS template
-===
+## Coffee-Themed To-Do List
 Arianna Xie
 
 Render link: https://a3-ariannaxie.onrender.com
 
-## Coffee-Themed To-Do List
 AI Usage Note: I used ChatGPT to learn and become familar with Express and MongoDB API. I asked it to give me examples of functions I read from Express documentation like res.sendFile() or to explain functions like express.json(). I also asked it to explain MongoDB functions like findOneAndUpdate() vs updateOne() or res.params.id vs res.params._id.
 
 ### To run (locally): 
