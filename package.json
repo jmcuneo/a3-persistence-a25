@@ -7,7 +7,7 @@
   "description": "A simple Node app built on Express, instantly up and running.",
   "main": "server.js",
   "scripts": {
-    "start": "node --env-file=.env server3.js"
+    "start": "server3.js"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
