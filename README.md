@@ -13,7 +13,6 @@ Another challenge was deploying on render, as there was an issue with the packag
 
 I used the Bulma CSS framework because it had a dark and light mode which I thought was interesting and could adapt to peoples preference.
 
-
 ## Technical Achievements
 - **Tech Achievement 1**: I achieved 100% on performance, accessibility, best practice, and SEO. The hardest of which was SEO, as I needed to implement a robots.txt as well as more metadata for scrappers to read.
 ![img.png](lighthouse.png)
