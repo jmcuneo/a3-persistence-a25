@@ -107,7 +107,7 @@ async function updateTable() {
   });
 }
 
-// 🧠 Edit form handler
+//  Edit form handler
 function openEditForm(entry) {
   const newName = prompt("Enter new name:", entry.name);
   const newTitle = prompt("Enter new book title:", entry.btitle);
