@@ -1,0 +1,142 @@
+body {
+  margin: 40px;
+  background: rgb(255, 255, 255);
+  color: rgb(10, 10, 9);
+  font-size: 18px;
+}
+
+#tasks {
+  flex: 3;
+  min-width: 0;
+}
+
+#auth-container {
+  max-width: 400px;
+  margin: 100px auto;
+  text-align: center;
+  display: none;
+}
+
+button {
+  align-items: center;
+}
+
+#todo-container{
+  display: none;
+}
+
+#todo-container, #auth-container{
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.workspace {
+  display:flex;
+  gap: 1.5rem;
+  margin-top: 20px;
+}
+
+.right-column {
+  flex: 1;
+  min-width: 280px;
+  max-width: 350px;
+}
+
+#tasks .list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#tasks .list-item {
+  margin-bottom: 2px;
+  border-radius: 3px;
+  padding: 4px 12px;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  transition: background-color 0.15s ease;
+}
+
+#tasks .list-item:hover {
+  background-color: rgb(0, 0, 0, 0.06) !important;
+  border-left: 3px solid rgb(0, 0, 0, 0.2);
+}
+
+#tasks .list-item input[type="checkbox"] {
+  margin-right: 8px;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+#tasks .list-item-content > span:last-child {
+  margin-left: auto;
+  padding-left: 12px;
+  flex-shrink: 0;
+  text-align: right;
+}
+
+#tasks .list-item-content {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+
+#tasks .list-item span {
+  line-height: 1.2;
+  padding: 0;
+}
+
+#tasks .subtitle {
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+#tasks .title {
+  margin-bottom: 1rem;
+}
+
+#tasks .form-group {
+  margin-bottom: 1rem;
+}
+
+#tasks .btn--danger {
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  pointer-events:none;
+}
+
+#tasks .list-item:hover .btn--danger {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#completed-tasks .list-item {
+  opacity: 0.6;
+}
+
+#timer{
+  font-size: 45px;
+  width: 70%;
+  padding:30px;
+  border-radius: 5px;
+  margin: 0 auto;
+  display: block;
+}
+
+.overdue {
+  color: red;
+}
+
+#priority-tasks {
+  color: rgb(193, 16, 16);
+}
