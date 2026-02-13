@@ -1,136 +1,85 @@
-Assignment 3 - Persistence: Two-tier Web Application with Database, Express server, and CSS template
-===
+Hrithika Ravishankar
+Render Link: https://a3-hrithikaravishankar-persistence.onrender.com/
 
-Check out the [CS 4241 Guides](https://github.com/jmcuneo/cs4241-guides) for help with the technologies discussed in this assignment.
+Grocery List Web App
+This is a simple two-tier web app that lets users add grocery items with a category and expiration date. It should show all current items, calculates how many days until expiration (done on the server), and allows deleting items.
 
-This assignnment continues where we left off, extending it to use the most popular Node.js server framework (express), 
-a database (mongodb), and a CSS application framework / template of your choice (Boostrap, Material Design, Semantic UI, Pure etc.)
-
-Baseline Requirements
----
-
-Your application is required to implement the following functionalities:
-
-- (15 points) a `Server`, created using Express (no alternatives will be accepted for this assignment)
-- (10 points) a `Results` functionality which shows all data associated with a logged in user (except passwords)
-- (15 points) a `Form/Entry` functionality which allows users to add, modify, and delete data items (must be all three!) associated with their user name / account.
-- Persistent data storage in between server sessions using [mongodb](https://www.mongodb.com/cloud/atlas) (you *must* use mongodb for this assignment). You can use either the [official mongodb node.js library](https://www.npmjs.com/package/mongodb) or use the [Mongoose library](https://www.npmjs.com/package/mongoose), which enables you to define formal schemas for your database. Please be aware that the course staff cannot provide in-depth support for use of Mongoose.  (15 pts.)
-- (10 points) Use of a [CSS framework or template](https://github.com/troxler/awesome-css-frameworks). This should do the bulk of your styling/CSS for you and be appropriate to your application. For example, don't use [NES.css](https://nostalgic-css.github.io/NES.css/) (which is awesome!) unless you're creating a game or some type of retro 80s site.
-
-Your application is required to demonstrate the use of the following concepts:  
-
-HTML:  
-- (5 points) HTML input tags and form fields of various flavors (`<textarea>`, `<input>`, checkboxes, radio buttons, etc.)
-- HTML that can display all data *for a particular authenticated user*. Note that this is different from the last assignnment, which required the display of all data in memory on the server.
-
-Note that it might make sense to have two pages for this assignment, one that handles login / authentication and one that contains the rest of your application. For example, when visiting the home page for the assignment, users could be presented with a login form. After submitting the login form, if the login is successful, they are taken to the main application. If they fail, they are sent back to the login to try again. For this assignment, it is acceptable to simply create new user accounts upon login if none exist; however, you must alert your users to this fact.  
-
-CSS:  
-- CSS styling should primarily be provided by your chosen template/framework. Oftentimes a great deal of care has been put into designing CSS templates; don't override their stylesheets unless you are extremely confident in your graphic design capabilities. The idea is to use CSS templates that give you a professional-looking design aesthetic without requiring you to be a graphic designer yourself.
-
-JavaScript:  
-- At minimum, a small amount of front-end JavaScript to get / fetch data from the server. See the [previous assignment](https://github.com/jmcuneo/a2-shortstack-a25) for reference.
-
-Node.js:  
-- A server using Express and a persistent database (mongodb).
-
-General:  
-- (10 points) Your site should achieve at least 90% on the `Performance`, `Best Practices`, `Accessibility`, and `SEO` tests using Google [Lighthouse](https://developers.google.com/web/tools/lighthouse) (don't worry about the PWA test, and don't worry about scores for mobile devices). Test early and often so that fixing problems doesn't lead to suffering at the end of the assignment. 
-
-Deliverables
----
-
-Do the following to complete this assignment:
-
-1. Implement your project with the above requirements. I'd begin by converting your A2 assignment. First, change the server to use express. Then, modify the server to use mongodb instead of storing data locally. Last but not least, implement user accounts and login. User accounts and login is often the hardest part of this assignment, so budget your time accordingly.
-2. If you developed your project locally, deploy your project to Render (unless completing the alternative server technical acheivement described below), and fill in the appropriate fields in your package.json file.
-3. Test your project to make sure that when someone goes to your main page on Render (or an alternative server), it displays correctly.
-4. Ensure that your project has the proper naming scheme `a3-FirstnameLastname` so we can find it.
-5. Fork this repository and modify the README to the specifications below.
-6. Create and submit a Pull Request to the original repo. Name the pull request using the following template: `a3-FirstnameLastname`.
-
-Acheivements
----
-
-Below are suggested technical and design achievements. You can use these to help boost your grade up to an A and customize the assignment to your personal interests, for a maximum twenty additional points and a maximum grade of a 100%. These are recommended acheivements, but feel free to create/implement your own... just make sure you thoroughly describe what you did in your README, why it was challenging, and how many points you think the achievement should be worth. ALL ACHIEVEMENTS MUST BE DESCRIBED IN YOUR README IN ORDER TO GET CREDIT FOR THEM.
-
-*Technical*
-- (10 points) Implement OAuth authentication, perhaps with a library like [passport.js](http://www.passportjs.org/). *You must either use Github authenticaion or provide a username/password to access a dummy account*. Course staff cannot be expected, for example, to have a personal Facebook, Google, or Twitter account to use when grading this assignment. Please contact the course staff if you have any questions about this. THIS IS THE HARDEST ACHEIVEMENT OFFERED IN WEBWARE. You have been warned!  
-- (5 points) Instead of Render, host your site on a different service. Find a service that is reputable and has a free tier. Post your findings on Slack in the #assignment3 channel. DO NOT feel compelled to purchase a paid tier from any service, although if you already have one, you are welcome to use it. Make sure to describe this a bit in your README. What was better about using the service you chose as compared to Render? What (if anything) was worse? 
-- (5 points) Get 100% (not 98%, not 99%, but 100%) in all four lighthouse tests required for this assignment.  
-
-*Design/UX*
-- (10 points) Make your site accessible using the [resources and hints available from the W3C](https://www.w3.org/WAI/). Implement/follow twelve tips from their [tips for writing](https://www.w3.org/WAI/tips/writing/), [tips for designing](https://www.w3.org/WAI/tips/designing/), and [tips for development](https://www.w3.org/WAI/tips/developing/). *Note that all twelve must require active work on your part*. For example, even though your page will most likely not have a captcha, you don't get this as one of your twelve tips to follow because you're effectively 
-getting it "for free" without having to actively change anything about your site. Contact the course staff if you have any questions about what qualifies and doesn't qualify in this regard.
-List each tip that you followed and describe what you did to follow it in your site.
-- (5 points) Describe how your site uses the CRAP principles in the Non-Designer's Design Book readings. Which element received the most emphasis (contrast) on each page? How did you use proximity to organize the visual information on your page? What design elements (colors, fonts, layouts, etc.) did you use repeatedly throughout your site? How did you use alignment to organize information and/or increase contrast for particular elements. Write a paragraph of at least 125 words *for each of four principles* (four paragraphs, 500 words in total). 
+How to use:
+1. Enter the item name, category, and expiration date in the form
+2. Click "Add Item" to add it to the list
+3. See the updated list below the form with days until expiration
+4. Click "Delete" to remove an item from the list
 
 
-FAQ
----
-**Q: Am I required modify my A2 submission for this assignment?**
+********************************************************************************************************
+Resources I used:
+Looked at the libraries for Mongoose and Bootstrap CSS
+https://mongoosejs.com/docs/connections.html
 
-No. If you want to start fresh for A3, you are welcome to do so. The option to start with A2 is simply there as a convenience for you.
+# ************************************
+****** Design Achievements: ******
+# ************************************
+- Customized Bootstrap with my own CSS (colors, fonts, spacing).
+- Used different input types: text, date, checkbox.
 
-**Q: Which CSS framework should I use? How do I use it?**
+Color palette:
+#fff8f5
+#d88fa2
+#ecb7c1
+#f3d3da (for borders and lines)
+#4a2c2a
 
-This is for you to figure out. While we do require Express and MongoDB for this assignment, we do not require a specific CSS framework, so we are not going to be discussing a specific one. You will be responsible for choosing a CSS framework and learning how to use it.
+********
 
-**Q: How do I keep my .env file out of my git repo?**
+Authentication:
+Implemented a basic username + password authentication system: 
+- If a user logs in with a new username, a new account is created
+- If the username exists, the password is checked
+- Wrong passwords are rejected, and correct ones allow access
 
-Create a .gitignore file on your local machine and list your .env file in it. Note that while your .env file should NOT appear in your repo, you will still want to [add it to your Render project](https://render.com/docs/configure-environment-variables) so that your website runs successfully.
+CSS Framework:
+- I used Bootstrap to handle most of the layout and styling. This is most present in the login page.
 
-**Q: I'm confused about how user accounts work for this assignment.**
+Express
 
-For the base requirements (discounting the achievements), it should follow this logic:
+CRAP Principles:
+Contrast:
+My app uses clear contrast between elements to guide attention. For example, the headings (h1) are styled in a large pink color #d88fa2, which stands out against the soft beige background #fff8f5. Buttons also contrast by using a bold pink shade #ecb7c1, which darkens on hover, making them pop against the lighter form and table backgrounds. This helps users easily identify interactive areas. Text is consistently dark brown #4a2c2a, ensuring it is legible against the white or light backgrounds. By applying these contrasts, my design highlights important areas such as form inputs, buttons, and headers while maintaining an aesthetic, cohesive style.
 
-1. If the user logs in and the account does not exist, create the account and inform the user the account has been created.
-2. If the user logs in and the account exists but the password is incorrect, inform the user.
-3. If the user logs in, the account exists, and the password is correct, then take the user to the page that shows the data specific to the user.
+Repetition
+I use repetition in both design and layout to create consistency across the app. The same font family (“Delius”) is applied throughout. All forms and tables share similar white backgrounds with rounded corners and subtle shadows, which ties the login page and main app together. Buttons also repeat the same styling: rounded edges, pink background, and white text, ensuring users instantly recognize them as clickable actions no matter where they appear. This repetition makes the interface predictable and easy to navigate, reducing the learning curve that is needed to use it.
 
-Note that implementing some of the technical achievements may override this requirement, which is fine.
+Alignment
+The layout of my app is strongly guided by alignment. On the login page, all inputs and labels are neatly left-aligned within a card in the center. On the main grocery page, the form fields are arranged in a grid (.form-flex-container) that aligns inputs and the submit button into a balanced layout. The grocery list table enforces column alignment, so every row lines up under consistent headers like “Item,” “Category,” and “Urgent.” These alignment choices make the interface look structured and professional, avoiding clutter or misaligned elements.
 
-**Q: I'm getting a syntax error when trying to connect to MongoDB using the code in the tutorial.**
+Proximity
+Proximity helps group related elements together in my design. On the login page, the username and password inputs are placed close together with labels above them, making it clear that they belong to the same form. The “Login / Create” button is positioned directly below, showcasing its connection to the inputs. On the grocery page, the form is above the table, with fields grouped so users can see all entry requirements in one area. Within the table, item details (name, category, expiration, urgency) are grouped in the same row, making it easy to scan across related information. These proximity choices help users find what they need quickly.
 
-Your version of Node may be outdated. Check out [this link](https://stackoverflow.com/questions/77749884/session-options-session-syntaxerror-unexpected-token-mongoose-give-a) for more information.
+Accessibility:
+- I added alt text to images so screen readers can describe them to users.
+- I made sure headings (h1, h2, etc.) follow a consistent order so the content is easy to navigate.
+- I used labels for input fields so users know what information to type in.
+- Buttons have clear text instead of just icons so their purpose is obvious.
+- I made sure there is enough color contrast between text and background for readability.
+- Form fields include placeholder text for extra guidance.
+- I used consistent heading text so people scanning the page can understand sections.
+- Links are descriptive (not just “click here”) so users know where they go.
+- Font sizes are readable and not too small.
+- Interactive elements like buttons have enough spacing so they are easy to click.
+- The site works without needing a mouse, since you can tab through forms and buttons.
+- I made sure forms give context with both labels and placeholder text, so users don’t have to rely only on layout or guessing to know what to type.
+- I structured the HTML with elements like <header> and <main> so that assistive programs (such as a voice reader) can interpret the layout more easily.
 
-**Q: Do I have to handle multiple user accounts?**
+# ************************************
+****** Technical Achievements: ******
+# ************************************
+- used express.json(), express.urlencoded(), express-session, connect-mongo, dotenv, mongoose
+- also wrote a custom requireAuth function to protect routes so only logged-in users can access their grocery list.
 
-No. You only need one dummy account UNLESS you are doing the GitHub login technical achievement. Make sure you mention in your README how the user should log in!
-
-**Q: If we use OAuth for logging in, do we still need the same pattern of behavior from the website when logging in (as described above)?**
-
-Yes, insofar as the logged in user should still be taken to a page with the user's data, the login should fail for the incorrect password, and a new account should be created if the username is unrecognized.
-
-Note that if you are doing OAuth, this last part might be difficult (especially if you are doing GitHub authentication). If that's the case, then the user should be taken to a page where they can create an account for your site.
-
-**Q: Does "HTML input tags and form fields of various flavors" mean that we need to use multiple different kinds of inputs, or does it mean that we just need to use some form of input?**
-
-You should have at least two different input types for this assignment. The purpose is to show your understanding beyond the simple `input` type you saw in A2.
-
-**Q: Am I allowed to use other libraries/frameworks/etc. in this assignment?**
-
-Yes, so long as those are IN ADDITION TO Express, MongoDB, and a CSS framework of your choice. Describe in your README any additional libraries or frameworks you used for this assignment. Also remember that the staff might not be familiar with these, so we may be unable to help you if you run into technical problems.
+Lighthouse results:
+- Performance: 99
+- Accessibility: 78
+- Best Practices: 96
+- SEO: 82
 
 
-Sample Readme (delete the above when you're ready to submit, and modify the below so with your links and descriptions)
----
-
-## Your Web Application Title
-
-Your Render (or alternative server) link e.g. http://a3-joshua-cuneo.render.me
-
-Include a very brief summary of your project here. Images are encouraged, along with concise, high-level text. Be sure to include:
-
-- the goal of the application
-- challenges you faced in realizing the application
-- what authentication strategy you chose to use and why (choosing one because it seemed the easiest to implement is perfectly acceptable)
-- what CSS framework you used and why
-  - include any modifications to the CSS framework you made via custom CSS you authored
-- a list of Express middleware packages you used and a short (one sentence) summary of what each one does. If you use a custom function, please add a little more detail about what it does.
-
-## Technical Achievements
-- **Tech Achievement 1**: I used OAuth authentication via the GitHub strategy
-
-### Design/Evaluation Achievements
-- **Design Achievement 1**: I followed the following tips from the W3C Web Accessibility Initiative...
